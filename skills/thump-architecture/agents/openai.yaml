@@ -1,0 +1,4 @@
+interface:
+  display_name: "/thump-architecture"
+  short_description: "Construye y documenta la arquitectura del proyecto"
+  default_prompt: "Usa $thump-architecture para crear o mantener ARCHITECTURE.md y construir los cambios técnicos autorizados con evidencia."
