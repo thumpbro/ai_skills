@@ -1,0 +1,4 @@
+interface:
+  display_name: "/thump-release-notes"
+  short_description: "Registra cambios y prepara notas para usuarios"
+  default_prompt: "Usa $thump-release-notes para registrar cambios internos o preparar las notas de la entrega solicitada con fechas y evidencia, sin publicar automáticamente."
