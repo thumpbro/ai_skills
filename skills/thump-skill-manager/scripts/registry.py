@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventario personal y comprobantes de la última verificación en Claude para Mac."""
+"""Inventario y comprobantes independientes de Claude y del GitHub personal."""
 
 import argparse
 import fcntl
@@ -15,12 +15,17 @@ from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
 import manage
+import distribution
 
 
 def default_registry():
     override = os.environ.get("THUMP_SKILL_REGISTRY")
     if override:
         return Path(override).expanduser()
+    # Resolver el registro junto a la fuente real, incluso cuando Desktop sea un alias de Finder.
+    source_registry = Path(__file__).resolve().parents[2] / "Estado/distribucion.json"
+    if source_registry.is_file():
+        return source_registry
     project = Path.home() / "Desktop/MCBrokers/Skills"
     if project.is_dir():
         return project / "Estado/distribucion.json"
@@ -115,6 +120,23 @@ def change(skills, args):
     if args.action == "retire":
         set_intent(entry, "absent", entry["source"])
         return
+    if args.action in ("confirm-github", "confirm-github-removed"):
+        desired = "present" if args.action == "confirm-github" else "absent"
+        if entry["desired"] != desired:
+            raise ValueError("La confirmación de GitHub no coincide con la intención registrada.")
+        if desired == "present":
+            verified = distribution.verify_git(Path(entry["source"]), args.git_dir, args.commit)
+            if args.sha256 != verified["github_sha256"]:
+                raise ValueError("La fuente cambió desde la preparación de la entrega de GitHub.")
+        else:
+            verified = distribution.verify_git_absent(args.name, args.git_dir, args.commit)
+        entry["github"] = {"state": desired, "observed_at": timestamp(),
+                           "generation": entry["generation"], "evidence": "git-content",
+                           "repository": verified["repository"], "branch": verified["branch"],
+                           "commit": verified["commit"]}
+        if desired == "present":
+            entry["github"]["sha256"] = verified["github_sha256"]
+        return
     expected = "present" if args.action == "confirm" else "absent"
     if entry["desired"] != expected:
         raise ValueError("La confirmación no coincide con la intención registrada para {}.".format(args.name))
@@ -166,9 +188,42 @@ def audit_claude(name, entry):
     return row
 
 
-def audit_record(name, entry, home, projects):
+def audit_github(name, entry, git_dir=None):
+    if not name.startswith("thump-"):
+        return {"pending": False, "detail": "Fuera de la colección Thump de GitHub."}
+    receipt = entry.get("github", {})
+    result = {"pending": True, "last_receipt": receipt}
+    try:
+        current = distribution.fingerprints(Path(entry["source"])) if entry["desired"] == "present" else {}
+        if git_dir is not None:
+            head = distribution.git(git_dir, "rev-parse", "refs/remotes/origin/main").decode().strip()
+            if entry["desired"] == "present":
+                distribution.verify_git(Path(entry["source"]), git_dir, head)
+            else:
+                distribution.verify_git_absent(name, git_dir, head)
+            result.update(pending=False, detail="Contenido cotejado con main descargado: " + head,
+                          checked_commit=head)
+            return result
+        if (receipt.get("state") != entry["desired"] or
+                receipt.get("generation") != entry["generation"] or
+                receipt.get("repository") != distribution.REPOSITORY or
+                receipt.get("branch") != distribution.BRANCH):
+            result["detail"] = "Pendiente publicar y verificar GitHub."
+        elif entry["desired"] == "present" and receipt.get("sha256") != current["github_sha256"]:
+            result["detail"] = "La fuente cambió desde el último comprobante de GitHub."
+        else:
+            result.update(pending=False, detail="Último contenido verificado en {} el {}. Refresca origin/main para revisar cambios remotos.".format(
+                receipt["commit"], receipt["observed_at"]))
+    except (OSError, ValueError, RuntimeError, StopIteration) as error:
+        result["detail"] = str(error)
+    return result
+
+
+def audit_record(name, entry, home, projects, git_dir=None):
     row = audit_claude(name, entry)
     row["claude_pending"] = row["pending"]
+    row["github"] = audit_github(name, entry, git_dir)
+    row["github_pending"] = row["github"]["pending"]
     local = []
     source = Path(entry["source"])
     try:
@@ -186,7 +241,7 @@ def audit_record(name, entry, home, projects):
     except (OSError, RuntimeError, ValueError) as error:
         local.append({"profile": "Perfiles locales", "status": str(error), "pending": True})
     row["local"] = local
-    row["pending"] = row["claude_pending"] or any(result["pending"] for result in local)
+    row["pending"] = row["claude_pending"] or row["github_pending"] or any(result["pending"] for result in local)
     return row
 
 
@@ -196,7 +251,7 @@ def cli():
     path_arg.add_argument("--registry", type=Path, default=argparse.SUPPRESS)
     parser.add_argument("--registry", type=Path, default=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="action", required=True)
-    for action in ("track", "retire", "confirm", "confirm-removed", "audit"):
+    for action in ("track", "retire", "confirm", "confirm-removed", "confirm-github", "confirm-github-removed", "audit"):
         command = commands.add_parser(action, parents=[path_arg])
         command.add_argument("name", type=skill_name, nargs="?" if action == "audit" else None)
         if action == "track":
@@ -208,7 +263,15 @@ def cli():
         if action == "confirm":
             command.add_argument("--sha256", type=sha256, required=True, help="Huella de contenido preparada antes de la carga.")
             command.add_argument("--export-sha256", type=sha256, help="Huella calculada sobre el contenido descargado de Claude.")
+        if action in ("confirm-github", "confirm-github-removed"):
+            command.add_argument("--git-dir", type=Path, required=True)
+            command.add_argument("--commit", required=True)
+            if action == "confirm-github":
+                command.add_argument("--sha256", type=sha256, required=True,
+                                     help="Huella completa de GitHub, incluidos los metadatos de Codex.")
         if action == "audit":
+            command.add_argument("--git-dir", type=Path,
+                                 help="Cotejar con origin/main ya descargado; audit no hace peticiones de red.")
             command.add_argument("--json", action="store_true")
             command.add_argument("--profiles-home", type=Path, default=Path.home(),
                                  help="Directorio personal cuyos destinos locales se revisarán.")
@@ -229,12 +292,13 @@ def main():
         mcb = home / "Desktop/MCBrokers"
         if mcb.is_dir():
             projects.append(mcb)
-        rows = [audit_record(name, known(skills, name), home, projects) for name in names]
+        rows = [audit_record(name, known(skills, name), home, projects, args.git_dir) for name in names]
         if args.json:
             print(json.dumps(rows, ensure_ascii=False))
         elif rows:
             for row in rows:
                 print("{} · Claude Mac: {}".format(row["name"], row["detail"]))
+                print("  GitHub: " + row["github"]["detail"])
                 print("  " + " | ".join("{}: {}".format(dest["profile"], dest["status"]) for dest in row["local"]))
         else:
             print("El inventario todavía está vacío.")

@@ -27,6 +27,8 @@ def arguments():
                         help="Con status, verificar instalación (por defecto) o retiro")
     parser.add_argument("--adopt-identical", action="store_true",
                         help="Al instalar o actualizar, respaldar copias físicas idénticas y enlazarlas")
+    parser.add_argument("--previous-source", type=Path, action="append", default=[],
+                        help="Reparar únicamente enlaces rotos que resuelvan a esta fuente anterior conocida.")
     parser.add_argument("--archive-source", action="store_true",
                         help="Al retirar, mover al archivo reversible una fuente activa en un perfil")
     parser.add_argument("--confirm", metavar="NOMBRE", help="Confirmación requerida para remove")
@@ -46,6 +48,8 @@ def arguments():
         parser.error("--archive-source solo se utiliza para un retiro.")
     if args.adopt_identical and op not in ("install", "update"):
         parser.error("--adopt-identical solo se utiliza para instalar o actualizar.")
+    if args.previous_source and op not in ("install", "update"):
+        parser.error("--previous-source solo se utiliza para instalar o actualizar.")
     return args, op
 
 
@@ -70,17 +74,16 @@ def canonical(args, op):
 
 def targets(home, source, name, projects, remembered):
     profiles = [
+        ("Agentes compartidos", home / ".agents/skills"),
         ("Codex / ChatGPT local", home / ".codex/skills"),
         ("Claude Code", home / ".claude/skills"),
         ("Antigravity", home / ".gemini/config/skills"),
     ]
     for label, folder in (("Antigravity IDE (perfil anterior)", ".gemini/antigravity/skills"),
+                          ("Gemini CLI", ".gemini/skills"),
                           ("Cursor", ".cursor/skills")):
         if (home / folder).is_dir():
             profiles.append((label, home / folder))
-    # Si existe un registro compartido previo, cuenta para la verificación y la baja.
-    if os.path.lexists(home / ".agents/skills" / name):
-        profiles.append(("Agentes compartidos", home / ".agents/skills"))
     known_projects = [p for p in remembered if p.is_dir()]
     if home == Path.home() or home in Path.cwd().parents:
         known_projects.append(Path.cwd())
@@ -202,6 +205,14 @@ def manage(args, op, source, home, storage):
         remembered = [Path(s) for s in data]
     paths, projects = targets(home, source, args.name, args.project, remembered)
     states = {p: inspect(p, source) for p in paths}
+    old_targets = {}
+    previous = [p.expanduser().resolve() for p in getattr(args, "previous_source", [])]
+    if any(p.name != args.name for p in previous):
+        raise ValueError("La fuente anterior debe corresponder a la misma skill.")
+    for path, state in states.items():
+        if state == "enlace roto" and path.resolve() in previous:
+            states[path] = "enlace anterior verificado"
+            old_targets[path] = os.readlink(path)
     for p, state in states.items():
         print(f"{paths[p]} · {state} · {p}")
     print("Claude para Mac / Cowork · requiere comprobar la copia privada en la cuenta.")
@@ -210,6 +221,8 @@ def manage(args, op, source, home, storage):
         return int(any(v not in valid for v in states.values()))
 
     allowed = {"vinculado", "ausente", "fuente activa"}
+    if op in ("install", "update"):
+        allowed.add("enlace anterior verificado")
     if args.adopt_identical:
         allowed.add("copia idéntica")
     if any(state not in allowed for state in states.values()):
@@ -252,6 +265,21 @@ def manage(args, op, source, home, storage):
         if state in ("vinculado", "fuente activa"):
             continue
         backup = None
+        if state == "enlace anterior verificado":
+            # Una cadena puede quedar reparada al actualizar primero su enlace intermedio.
+            if path.is_symlink() and os.readlink(path) == old_targets[path] and path.resolve() == source:
+                continue
+            if not path.is_symlink() or os.readlink(path) != old_targets[path] or path.exists():
+                raise ValueError("Cambió el enlace anterior durante la reparación: " + str(path))
+            with NamedTemporaryFile(dir=path.parent, prefix=".thump-link-", delete=False) as handle:
+                temporary = Path(handle.name)
+            temporary.unlink()
+            try:
+                temporary.symlink_to(source, target_is_directory=True)
+                os.replace(temporary, path)
+            finally:
+                temporary.unlink(missing_ok=True)
+            continue
         if state == "copia idéntica":
             if path.is_symlink() or not same_tree(path, source):
                 raise ValueError("Cambió una copia antes de poder respaldarla: " + str(path))
