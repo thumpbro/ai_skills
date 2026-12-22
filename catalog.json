@@ -154,24 +154,29 @@
     },
     {
       "name": "thump-skill-manager",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "path": "skills/thump-skill-manager",
-      "description": "Instala, actualiza, verifica o retira una skill en los agentes de Saúl. Úsala para distribuir una skill, resolver una versión vieja, comprobar el selector de ChatGPT o Codex, mantener los enlaces de Claude Code, Antigravity y Cursor, y actualizar o retirar la copia privada de Claude para Mac y Cowork.",
+      "description": "Mantiene una fuente editable por skill y verifica sus destinos. Aplícala al crear o modificar archivos de cualquier skill thump-* para actualizar también thumpbro/ai_skills y su ficha privada de Claude. Úsala asimismo para instalar, auditar o retirar skills en los agentes de Saúl.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "5728faf180eac423388802c0658c6b01810709abc35d4581d3863f9788dcd91e"
+          "sha256": "115bec6d85881c10d37e5a8f29c545d08a9fa2f715d627e294e407562eb0eca8"
         },
         {
           "path": "agents/openai.yaml",
           "mode": "0o644",
-          "sha256": "7f0d2611b3055876138e59e1f95580ed520c78e8d0bf42c426d6adc872144d25"
+          "sha256": "2b2b1004287986ef657569c02255f11860d14663c9ff72703c5d13c155af8869"
+        },
+        {
+          "path": "scripts/distribution.py",
+          "mode": "0o644",
+          "sha256": "f83004d917f431e94d390d4b05fe5e80e365feea7f4ae7a5d1516c075f8192a3"
         },
         {
           "path": "scripts/manage.py",
           "mode": "0o644",
-          "sha256": "551a4c4fb3e226999a46d0793e28a7c0e260132c3a7839b5829b09e011517802"
+          "sha256": "561db8b864d5ccb2beb4c54270382e5ee60df11846c448daf5baba33e7b05279"
         },
         {
           "path": "scripts/package_claude.py",
@@ -181,7 +186,12 @@
         {
           "path": "scripts/registry.py",
           "mode": "0o644",
-          "sha256": "5b85eeef80c0c977713c613fb682e3bd41212b52613756856ef5135d38865d03"
+          "sha256": "f1bda17a41ffb65859ac5edb1d3e29b2ec322978785c4f98832174b985ac8110"
+        },
+        {
+          "path": "scripts/test_distribution.py",
+          "mode": "0o644",
+          "sha256": "e201f152a97d97003c137d6977b3e8410cf760a01639726e64410035767df434"
         }
       ]
     },
