@@ -1,0 +1,4 @@
+interface:
+  display_name: "/thump-ui-homologation"
+  short_description: "Homologa UI y UX de sistemas ya construidos"
+  default_prompt: "Usa $thump-ui-homologation para reconstruir desde el código el sistema de diseño existente, homologar su UI y UX y dejar una base mantenible con $thump-ui-consistency."
