@@ -1,0 +1,4 @@
+interface:
+  display_name: "/thump-ui-consistency"
+  short_description: "Crea y documenta una UI coherente con el proyecto"
+  default_prompt: "Usa $thump-ui-consistency para crear o mantener UI_GUIDE.md y el sistema visual del proyecto dentro del alcance solicitado."
