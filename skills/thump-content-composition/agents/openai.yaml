@@ -1,0 +1,4 @@
+interface:
+  display_name: "/thump-content-composition"
+  short_description: "Organiza la lectura y la acción en documentos e interfaces"
+  default_prompt: "Usa $thump-content-composition para organizar y revisar esta pieza según su audiencia, su tarea y su formato."
