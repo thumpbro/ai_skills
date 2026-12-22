@@ -1,0 +1,4 @@
+interface:
+  display_name: "/thump-handoff"
+  short_description: "Prepara un traspaso con estado y evidencia"
+  default_prompt: "Usa $thump-handoff para preparar el traspaso de esta tarea sin perder el trabajo pendiente, dentro del alcance solicitado."
