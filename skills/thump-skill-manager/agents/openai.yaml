@@ -1,4 +1,4 @@
 interface:
   display_name: "/thump-skill-manager"
-  short_description: "Instala, actualiza y retira skills en tus agentes"
-  default_prompt: "Usa $thump-skill-manager para distribuir esta skill en mis agentes y verificar cada destino."
+  short_description: "Sincroniza Thump entre agentes, GitHub y Claude"
+  default_prompt: "Usa $thump-skill-manager para actualizar la fuente, thumpbro/ai_skills y la copia de Claude, y verificar cada destino."
