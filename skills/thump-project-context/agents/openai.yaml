@@ -1,0 +1,4 @@
+interface:
+  display_name: "/thump-project-context"
+  short_description: "Inicializa, retoma y cierra tareas con evidencia"
+  default_prompt: "Usa $thump-project-context para inicializar, retomar o mantener el contexto de este proyecto y cerrar las tareas autorizadas con evidencia, conservando decisiones y trabajo existente."
