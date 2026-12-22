@@ -1,1 +1,35 @@
 # ai_skills
+
+Colección personal de skills Thump para organizar proyectos, decisiones de arquitectura, interfaces, composición de contenido, entregas y continuidad entre sesiones.
+
+## Colección
+
+| Skill | Versión | Uso |
+|---|---|---|
+| [thump-architecture](skills/thump-architecture/SKILL.md) | 1.1.1 | Definir y mantener las decisiones de arquitectura. |
+| [thump-content-composition](skills/thump-content-composition/SKILL.md) | 1.2.0 | Organizar contenido, lectura y acciones. |
+| [thump-handoff](skills/thump-handoff/SKILL.md) | 1.1.1 | Preparar la continuidad del trabajo para otra sesión. |
+| [thump-project-context](skills/thump-project-context/SKILL.md) | 2.3.0 | Iniciar o retomar un proyecto y registrar su estado. |
+| [thump-release-notes](skills/thump-release-notes/SKILL.md) | 1.3.1 | Registrar cambios internos y preparar notas para usuarios. |
+| [thump-skill-manager](skills/thump-skill-manager/SKILL.md) | 1.0.1 | Distribuir y verificar las skills entre clientes. |
+| [thump-ui-consistency](skills/thump-ui-consistency/SKILL.md) | 1.1.1 | Construir interfaces con patrones coherentes. |
+| [thump-ui-homologation](skills/thump-ui-homologation/SKILL.md) | 1.0.1 | Consolidar interfaces de proyectos existentes. |
+
+## Contenido
+
+Cada carpeta en `skills/` incluye `SKILL.md` y sus recursos: plantillas, referencias, scripts y metadatos de Codex cuando existen. `catalog.json` registra las versiones y las huellas de sus archivos. Las referencias que eran enlaces externos locales se incluyen como archivos regulares para que el repositorio pueda descargarse en otra máquina.
+
+## Uso y continuidad
+
+1. Consulta `thump-project-context` al iniciar o retomar un proyecto.
+2. Aplica arquitectura, consistencia de interfaz o composición de contenido según la tarea.
+3. Usa `thump-ui-homologation` cuando se solicite consolidar un proyecto existente.
+4. Prepara las notas de cada entrega con `thump-release-notes` y conserva el contexto de continuidad con `thump-handoff`.
+
+El flujo detallado está en [la guía práctica](skills/thump-project-context/references/flujo-practico.md). La instalación y distribución se documentan en [thump-skill-manager](skills/thump-skill-manager/SKILL.md).
+
+## Portabilidad
+
+Las skills aportan instrucciones y recursos; cada agente necesita sus propias herramientas, permisos e integraciones. Algunas instrucciones conservan rutas de la Mac de origen: deben resolverse en el equipo donde se usen. Claude Chat y Cowork requieren cargar su paquete personal; los cambios locales no se suben automáticamente a la cuenta.
+
+Este repositorio guarda una versión de la colección. Su publicación no mueve las fuentes locales ni cambia los enlaces de las instalaciones existentes. Mantén una fuente editable por skill y actualiza los destinos que correspondan.

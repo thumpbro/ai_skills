@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "collection": "Thump",
+  "skills": [
+    {
+      "name": "thump-architecture",
+      "version": "1.1.1",
+      "path": "skills/thump-architecture",
+      "description": "Crea, construye y mantiene la arquitectura y principios técnicos de un proyecto, documentándolos en ARCHITECTURE.md con evidencia del código y decisiones. Úsalo para bases nuevas, cambios estructurales autorizados, consolidación de documentación o revisión de límites y contratos; no es una guía de estilo visual ni autoriza refactorizar al pedir sólo documentación.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "ddf5b9cb705c427136973da94be08ae1ab36e50f1d61c6aeb5b3ba47c62d443a"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "b863fefcfb4c10505dbc4695e5c246dc017cf66fea2109bc51858d6268c00f18"
+        },
+        {
+          "path": "assets/ARCHITECTURE.md",
+          "mode": "0o644",
+          "sha256": "0ce1ecd0fc09aaaa0cd1840fcb9b7b26f8fdf381eb3524d3d38f8c63c1ed79be"
+        }
+      ]
+    },
+    {
+      "name": "thump-content-composition",
+      "version": "1.2.0",
+      "path": "skills/thump-content-composition",
+      "description": "Organiza el contenido de presentaciones, documentos, tableros y pantallas para facilitar la lectura, la comparación y la acción. Úsala al construir una pieza, revisar su composición o aplicar correcciones de texto, jerarquía, agrupación, espaciado, color funcional o componentes. Los criterios funcionan por sí solos y se adaptan a la identidad indicada en cada encargo.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "cbd6527fa7e00fa31c8cda3b70e830d1eca6575b269e112b846be4e104469ab4"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "e4f2b208511d6c1643e6ab71af20b4314c88fdbfeacaa405991adcd200360e21"
+        }
+      ]
+    },
+    {
+      "name": "thump-handoff",
+      "version": "1.1.1",
+      "path": "skills/thump-handoff",
+      "description": "Prepara el traspaso de una tarea Thump a otra sesión o agente, con estado, evidencia y próximos pasos; enlaza las fuentes del proyecto sin duplicarlas. También se aplica al finalizar una entrega desde thump-release-notes. No implementa pendientes ni prepara el mensaje de arranque salvo que se solicite.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "02fdfc28fcf4445213dd2cc2b73909af595ce32c10dcc92e1ae841230f3e308c"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "42daae187d05abeb8bd422278283296950bdbf22fa28fd1d5fc0571c2b6366fd"
+        },
+        {
+          "path": "references/original.md",
+          "mode": "0o644",
+          "sha256": "bf5b7067926b80b7a2aa1a9b8b24dbff831bae046118f260e0b87df54ad9e032"
+        }
+      ]
+    },
+    {
+      "name": "thump-project-context",
+      "version": "2.3.0",
+      "path": "skills/thump-project-context",
+      "description": "Inicializa, retoma, mantiene o audita el contexto del proyecto en cinco documentos de contexto y las bases ARCHITECTURE.md y UI_GUIDE.md. Úsalo al iniciar o continuar trabajo y cerrar tareas con evidencia; al retomar contrasta handoff, Changelog y notas de la entrega con el estado actual para separar lo hecho, comprobado y pendiente. Conecta las fuentes sin duplicarlas ni autorizar trabajo pendiente.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "1518a2e5495537b4bdfc4abe57b95b03feedef59bb565995002eff68d62b0a0d"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "2005fff9052e316a280780ff1bbcd9a029ebb1404f7a4c9e74535045e3a46e05"
+        },
+        {
+          "path": "assets/AGENTS.md",
+          "mode": "0o644",
+          "sha256": "189c08bb85a06c6bbad256ebde704d631e351cc3ec43cae11c1bd33e7829c546"
+        },
+        {
+          "path": "assets/ARCHITECTURE.md",
+          "mode": "0o644",
+          "sha256": "036f3026237f419a27c6e59462f6bb9dfd0e0677b3742dc20825115a27ec8264"
+        },
+        {
+          "path": "assets/BACKLOG.md",
+          "mode": "0o644",
+          "sha256": "5437d7a99ab0a815c40dde09d53c4355480d1376346583b3f0991dbefc2f0055"
+        },
+        {
+          "path": "assets/LESSONS.md",
+          "mode": "0o644",
+          "sha256": "263381933b1bc6e5afdc8d90d4343892cda8175db464a599ef290f725da44683"
+        },
+        {
+          "path": "assets/MEMORY.md",
+          "mode": "0o644",
+          "sha256": "f94e28e74ec96b91eea6430dd8798f7d5dba85e06b6b7c4a1f3919bd1e1987b3"
+        },
+        {
+          "path": "assets/UI_GUIDE.md",
+          "mode": "0o644",
+          "sha256": "3971fdc7cdab49a83a03bb640f9153ad27149fe991abbbd3a716219379dc0a8f"
+        },
+        {
+          "path": "assets/VALIDATION.md",
+          "mode": "0o644",
+          "sha256": "9ab8f891c144978b435f2fe424d4023932ba6e5c244be52fcb08f18ece8c1877"
+        },
+        {
+          "path": "references/flujo-practico.md",
+          "mode": "0o644",
+          "sha256": "ed71ad1960d1f51fd9f7fc5d19d434dd83bbde49cc30b2f80730119f4efb1906"
+        },
+        {
+          "path": "scripts/init_context.py",
+          "mode": "0o644",
+          "sha256": "4c2e911fe8bd87b08fdb4887723356d02657c980b924672e0b5e0c88bd573d65"
+        },
+        {
+          "path": "scripts/test_init_context.py",
+          "mode": "0o644",
+          "sha256": "76304bb186550c39a0d326082f47e74f8131a69ada0668c26dfc3d48fbf9ba1e"
+        }
+      ]
+    },
+    {
+      "name": "thump-release-notes",
+      "version": "1.3.1",
+      "path": "skills/thump-release-notes",
+      "description": "Mantiene CHANGELOG.md acumulativo para control interno y redacta Release Notes por versión o fecha listas para una página de actualizaciones, con fechas, novedades, mejoras y corrección de errores. Úsalo al registrar cambios, preparar una versión o auditar el historial. Al finalizar las notas de una entrega coordina su handoff. Separa implementación, disponibilidad y publicación; no publica ni despliega por sí solo.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "02b934d56e61aca9a8757b0a86a8ccec6212d7f15ae265c1309b03296849dd23"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "d35a9c1ff67cc063ff6cb0a724f981725285d56863198a3d80f49a5a2d8be4ff"
+        }
+      ]
+    },
+    {
+      "name": "thump-skill-manager",
+      "version": "1.0.1",
+      "path": "skills/thump-skill-manager",
+      "description": "Instala, actualiza, verifica o retira una skill en los agentes de Saúl. Úsala para distribuir una skill, resolver una versión vieja, comprobar el selector de ChatGPT o Codex, mantener los enlaces de Claude Code, Antigravity y Cursor, y actualizar o retirar la copia privada de Claude para Mac y Cowork.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "5728faf180eac423388802c0658c6b01810709abc35d4581d3863f9788dcd91e"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "7f0d2611b3055876138e59e1f95580ed520c78e8d0bf42c426d6adc872144d25"
+        },
+        {
+          "path": "scripts/manage.py",
+          "mode": "0o644",
+          "sha256": "551a4c4fb3e226999a46d0793e28a7c0e260132c3a7839b5829b09e011517802"
+        },
+        {
+          "path": "scripts/package_claude.py",
+          "mode": "0o644",
+          "sha256": "fd1eb2a8243bca3ca96f63bc19355474a5ee602e3d5060859c4351f76603fd39"
+        },
+        {
+          "path": "scripts/registry.py",
+          "mode": "0o644",
+          "sha256": "5b85eeef80c0c977713c613fb682e3bd41212b52613756856ef5135d38865d03"
+        }
+      ]
+    },
+    {
+      "name": "thump-ui-consistency",
+      "version": "1.1.1",
+      "path": "skills/thump-ui-consistency",
+      "description": "Crea, aplica y documenta el sistema visual de un proyecto en UI_GUIDE.md; reutiliza librerías, componentes, tokens y patrones con apoyo de Impeccable. Úsalo para construir una base UI, extenderla con coherencia, consolidar una guía existente o auditar desviaciones. No define arquitectura backend ni rediseña por una petición sólo documental.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "577edcaa4f6b17fe9530b7f14c87005d34fefc2de0004ac4b5897b34664495ab"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "f130f35c9d23b261087e4513e0aba09ba3b6bd40354af2bb28573fef69f43774"
+        },
+        {
+          "path": "assets/UI_GUIDE.md",
+          "mode": "0o644",
+          "sha256": "1b2c7f1e5c08c0e199641c8ab0da22ace36183513f3ada44b6f01819726947ba"
+        },
+        {
+          "path": "references/impeccable-workflow.md",
+          "mode": "0o644",
+          "sha256": "bdd3928d4ea3fce69993319a3672abae686cb0588e01b2ee50e54065f05cf1bc"
+        }
+      ]
+    },
+    {
+      "name": "thump-ui-homologation",
+      "version": "1.0.1",
+      "path": "skills/thump-ui-homologation",
+      "description": "Reconstruye desde el código y homologa la UI y UX de sistemas ya construidos, aunque no tengan brief ni sistema de diseño documentado. Úsalo para consolidar patrones dispersos y reorganizar interfaces existentes dentro del alcance solicitado; deja una base para mantener con thump-ui-consistency. No es la ruta habitual para un cambio aislado ni para crear un producto desde cero.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "57fdb89934a61a734ad2a3ee2de416e162af7ecd073622921186e06ac68fbdfa"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "0855b356121e6625cec8637ff89405b4b0403961ad7e7dcadfd22aafde3370cc"
+        }
+      ]
+    }
+  ]
+}
