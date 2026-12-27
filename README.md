@@ -12,7 +12,6 @@ Colección personal de skills Thump para organizar proyectos, decisiones de arqu
 | [thump-project-context](skills/thump-project-context/SKILL.md) | 2.3.1 | Iniciar o retomar un proyecto y registrar su estado. |
 | [thump-release-notes](skills/thump-release-notes/SKILL.md) | 1.3.2 | Registrar cambios internos y preparar notas para usuarios. |
 | [thump-skill-manager](skills/thump-skill-manager/SKILL.md) | 1.1.1 | Distribuir y verificar las skills entre clientes. |
-| [thump-ui-consistency](skills/thump-ui-consistency/SKILL.md) | 1.1.1 | Construir interfaces con patrones coherentes. |
 | [thump-ui-homologation](skills/thump-ui-homologation/SKILL.md) | 1.0.2 | Consolidar interfaces de proyectos existentes. |
 
 ## Contenido

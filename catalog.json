@@ -211,34 +211,6 @@
       ]
     },
     {
-      "name": "thump-ui-consistency",
-      "version": "1.1.1",
-      "path": "skills/thump-ui-consistency",
-      "description": "Crea, aplica y documenta el sistema visual de un proyecto en UI_GUIDE.md; reutiliza librerías, componentes, tokens y patrones con apoyo de Impeccable. Úsalo para construir una base UI, extenderla con coherencia, consolidar una guía existente o auditar desviaciones. No define arquitectura backend ni rediseña por una petición sólo documental.",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "mode": "0o644",
-          "sha256": "577edcaa4f6b17fe9530b7f14c87005d34fefc2de0004ac4b5897b34664495ab"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "mode": "0o644",
-          "sha256": "f130f35c9d23b261087e4513e0aba09ba3b6bd40354af2bb28573fef69f43774"
-        },
-        {
-          "path": "assets/UI_GUIDE.md",
-          "mode": "0o644",
-          "sha256": "1b2c7f1e5c08c0e199641c8ab0da22ace36183513f3ada44b6f01819726947ba"
-        },
-        {
-          "path": "references/impeccable-workflow.md",
-          "mode": "0o644",
-          "sha256": "bdd3928d4ea3fce69993319a3672abae686cb0588e01b2ee50e54065f05cf1bc"
-        }
-      ]
-    },
-    {
       "name": "thump-ui-homologation",
       "version": "1.0.2",
       "path": "skills/thump-ui-homologation",
