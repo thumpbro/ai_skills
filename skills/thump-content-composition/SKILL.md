@@ -1,13 +1,19 @@
 ---
 name: thump-content-composition
-description: En interfaces, define y aplica antes de implementar un contrato obligatorio de títulos, subtítulos, secciones, agrupación y paddings reutilizables. Al invocarla en una pantalla, corrige su composición, elimina texto redundante y verifica la coherencia entre pantallas. También organiza o revisa presentaciones, documentos, gráficos y tableros.
+description: Crea, corrige y audita interfaces y su sistema visual. Exige el contrato de composición antes de implementar títulos, subtítulos, secciones, grupos y paddings reutilizables. Mantiene UI_GUIDE.md, tokens, componentes, estados, accesibilidad y adaptación con apoyo de Impeccable. También organiza textos, gráficos, tableros, presentaciones y documentos.
 metadata:
-  version: "1.3.0"
+  version: "2.0.0"
 ---
 
 # /thump-content-composition
 
 Organiza cada pieza para que su destinatario pueda responder una pregunta o completar una tarea. Decide el orden, las relaciones entre elementos y la redacción con ese propósito. Para la apariencia, usa la guía vigente del proyecto o el tema indicado para esa pieza. Si el encargo solo pide estructura, entrega la composición al nivel de detalle solicitado.
+
+## Elegir el alcance
+
+- **Pantalla, componente, formulario o tablero interactivo.** Aplica en una sola pasada el contrato de composición y el [flujo de implementación y consistencia visual](references/interfaz.md). Lee ambos antes de editar. Incorpora la [guía de Impeccable](references/impeccable-workflow.md) cuando esté disponible. Conserva la identidad aprobada y revisa consumidores antes de cambiar una fuente compartida.
+- **Sistema visual o guía.** Usa el mismo flujo para inventariar y documentar las decisiones, los tokens y los componentes. Si el encargo es solo documental, cambia únicamente la documentación solicitada. En una auditoría o propuesta, informa hallazgos sin editar salvo que se pida guardar el informe.
+- **Presentación, documento, gráfico, banner o informe estático.** Aplica los criterios generales de composición y los del formato. No inicialices un sistema de interfaz por una pieza editorial. En entregas mixtas, aplica el contrato de interfaz solo a la parte interactiva.
 
 ## Contrato obligatorio de composición para interfaces
 
@@ -24,6 +30,10 @@ Al invocar `/thump-content-composition` sobre una interfaz existente, **revisa, 
 Por ejemplo, si dos secciones consecutivas necesitan más aire, usa la separación de secciones del contenedor padre. Si no existe, defínela una vez para todas las secciones equivalentes antes de aplicarla. Evita sumar margen en una y padding en la siguiente.
 
 **Comprobación obligatoria.** Contrasta la interfaz renderizada con la guía y con las pantallas equivalentes dentro del alcance. Verifica niveles, textos, límites, agrupación y medidas efectivas en los tamaños admitidos, con un título largo y con y sin contenido opcional. Corrige y vuelve a comprobar las diferencias. Si no puedes ver el resultado, separa lo comprobado en código de lo pendiente de verificación visual. Resume las reglas creadas o reutilizadas, las superficies verificadas y cualquier pendiente.
+
+### Implementación y cierre de UI
+
+Con el contrato resuelto, reutiliza los componentes y variantes del proyecto. Implementa los estados, la adaptación, el foco y la navegación por teclado pertinentes. Comprueba composición y funcionamiento juntos en la interfaz real. Registra lo efectivamente implementado, las fuentes y las pruebas en la guía y el seguimiento del proyecto según el [flujo de UI](references/interfaz.md). Si falta la guía, adapta la [plantilla de UI_GUIDE.md](assets/UI_GUIDE.md). Una base pendiente se completa por secciones sin sustituir las decisiones existentes.
 
 ## Elegir el modo de trabajo
 
@@ -110,4 +120,4 @@ Entrega el resultado del modo solicitado. En la construcción o corrección, res
 
 ## Encaje con Thump
 
-Usa estas instrucciones directamente para una pieza puntual. Si el proyecto mantiene decisiones en `thump-project-context`, consulta las que afecten al encargo. En una interfaz, recurre a `thump-ui-consistency` cuando necesites resolver la implementación de los componentes y patrones vigentes. Reserva `thump-ui-homologation` para una consolidación solicitada de varias superficies existentes.
+Usa estas instrucciones directamente para una pieza puntual. Si el proyecto mantiene decisiones en `thump-project-context`, consulta las que afecten al encargo. Coordina los límites técnicos con `thump-architecture`. Resuelve composición, componentes y consistencia visual dentro de esta misma skill, con una sola guía y una sola comprobación final. Reserva `thump-ui-homologation` para una consolidación solicitada de varias superficies existentes.

@@ -4,14 +4,14 @@
   "skills": [
     {
       "name": "thump-architecture",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "path": "skills/thump-architecture",
       "description": "Crea, construye y mantiene la arquitectura y principios técnicos de un proyecto, documentándolos en ARCHITECTURE.md con evidencia del código y decisiones. Úsalo para bases nuevas, cambios estructurales autorizados, consolidación de documentación o revisión de límites y contratos; no es una guía de estilo visual ni autoriza refactorizar al pedir sólo documentación.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "ddf5b9cb705c427136973da94be08ae1ab36e50f1d61c6aeb5b3ba47c62d443a"
+          "sha256": "c400647ff03940865d8ef524212585b6a970270f7929ef59f3498474b7c07d54"
         },
         {
           "path": "agents/openai.yaml",
@@ -27,19 +27,34 @@
     },
     {
       "name": "thump-content-composition",
-      "version": "1.3.0",
+      "version": "2.0.0",
       "path": "skills/thump-content-composition",
-      "description": "En interfaces, define y aplica antes de implementar un contrato obligatorio de títulos, subtítulos, secciones, agrupación y paddings reutilizables. Al invocarla en una pantalla, corrige su composición, elimina texto redundante y verifica la coherencia entre pantallas. También organiza o revisa presentaciones, documentos, gráficos y tableros.",
+      "description": "Crea, corrige y audita interfaces y su sistema visual. Exige el contrato de composición antes de implementar títulos, subtítulos, secciones, grupos y paddings reutilizables. Mantiene UI_GUIDE.md, tokens, componentes, estados, accesibilidad y adaptación con apoyo de Impeccable. También organiza textos, gráficos, tableros, presentaciones y documentos.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "145a0b4e6c0cb657602dc9efca67d39e195fead3c7c8dd43dbd98e23616bb067"
+          "sha256": "5d00bead1553544cd1c8ce5980e124180200c8ee33d324bbed23d1546125a8d0"
         },
         {
           "path": "agents/openai.yaml",
           "mode": "0o644",
-          "sha256": "72ad2944028eca24bcfa2382c0dd123d267db922fdab2a013f8cabcc447f2947"
+          "sha256": "6da1ee8af0a70268c1b71dbfc18451fc6dda13a437370129f4361cdae76ce63f"
+        },
+        {
+          "path": "assets/UI_GUIDE.md",
+          "mode": "0o644",
+          "sha256": "d599c99aee87c1ade36959f45f755b518b6864e1bc0ac6c02d1d46ce84bfe946"
+        },
+        {
+          "path": "references/impeccable-workflow.md",
+          "mode": "0o644",
+          "sha256": "bdd3928d4ea3fce69993319a3672abae686cb0588e01b2ee50e54065f05cf1bc"
+        },
+        {
+          "path": "references/interfaz.md",
+          "mode": "0o644",
+          "sha256": "aa6ba71251fa6a42f86d8233aaeb7bf20b80d71fc7df2302e2164b659cb88da9"
         }
       ]
     },
@@ -68,14 +83,14 @@
     },
     {
       "name": "thump-project-context",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "path": "skills/thump-project-context",
       "description": "Inicializa, retoma, mantiene o audita el contexto del proyecto en cinco documentos de contexto y las bases ARCHITECTURE.md y UI_GUIDE.md. Úsalo al iniciar o continuar trabajo y cerrar tareas con evidencia; al retomar contrasta handoff, Changelog y notas de la entrega con el estado actual para separar lo hecho, comprobado y pendiente. Conecta las fuentes sin duplicarlas ni autorizar trabajo pendiente.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "1518a2e5495537b4bdfc4abe57b95b03feedef59bb565995002eff68d62b0a0d"
+          "sha256": "418bbec6c619691f265db236eacaa449873556ba9a87da76ef42aad1704d6f10"
         },
         {
           "path": "agents/openai.yaml",
@@ -85,7 +100,7 @@
         {
           "path": "assets/AGENTS.md",
           "mode": "0o644",
-          "sha256": "189c08bb85a06c6bbad256ebde704d631e351cc3ec43cae11c1bd33e7829c546"
+          "sha256": "afcf00d7e6e3d5c352dfc5773839d56c73de5d85d4f87c6c4ee2997485f84d62"
         },
         {
           "path": "assets/ARCHITECTURE.md",
@@ -110,7 +125,7 @@
         {
           "path": "assets/UI_GUIDE.md",
           "mode": "0o644",
-          "sha256": "3971fdc7cdab49a83a03bb640f9153ad27149fe991abbbd3a716219379dc0a8f"
+          "sha256": "13ea27139a78dc24f45828f575c996fe68d197b10b8c15cef165d6110155ac93"
         },
         {
           "path": "assets/VALIDATION.md",
@@ -120,7 +135,7 @@
         {
           "path": "references/flujo-practico.md",
           "mode": "0o644",
-          "sha256": "ed71ad1960d1f51fd9f7fc5d19d434dd83bbde49cc30b2f80730119f4efb1906"
+          "sha256": "a37a01bd5ef71cd115f07bd8e61724b6ef33b9f611097c429efad67837616eb0"
         },
         {
           "path": "scripts/init_context.py",
@@ -136,14 +151,14 @@
     },
     {
       "name": "thump-release-notes",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "path": "skills/thump-release-notes",
       "description": "Mantiene CHANGELOG.md acumulativo para control interno y redacta Release Notes por versión o fecha listas para una página de actualizaciones, con fechas, novedades, mejoras y corrección de errores. Úsalo al registrar cambios, preparar una versión o auditar el historial. Al finalizar las notas de una entrega coordina su handoff. Separa implementación, disponibilidad y publicación; no publica ni despliega por sí solo.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "02b934d56e61aca9a8757b0a86a8ccec6212d7f15ae265c1309b03296849dd23"
+          "sha256": "cf2c9a1e45a28e86e74cc8e8fd05efe6c990c6ae217655fd94b6b61fe930cb8f"
         },
         {
           "path": "agents/openai.yaml",
@@ -225,19 +240,19 @@
     },
     {
       "name": "thump-ui-homologation",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "path": "skills/thump-ui-homologation",
-      "description": "Reconstruye desde el código y homologa la UI y UX de sistemas ya construidos, aunque no tengan brief ni sistema de diseño documentado. Úsalo para consolidar patrones dispersos y reorganizar interfaces existentes dentro del alcance solicitado; deja una base para mantener con thump-ui-consistency. No es la ruta habitual para un cambio aislado ni para crear un producto desde cero.",
+      "description": "Reconstruye desde el código y homologa la UI y UX de sistemas ya construidos, aunque no tengan brief ni sistema de diseño documentado. Úsalo para consolidar patrones dispersos y reorganizar interfaces existentes dentro del alcance solicitado; deja una base para mantener con thump-content-composition. No es la ruta habitual para un cambio aislado ni para crear un producto desde cero.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "57fdb89934a61a734ad2a3ee2de416e162af7ecd073622921186e06ac68fbdfa"
+          "sha256": "7d3d2a097e1eb6237aca22204efb0497752efc9ff7a360d777b22a5eea76f898"
         },
         {
           "path": "agents/openai.yaml",
           "mode": "0o644",
-          "sha256": "0855b356121e6625cec8637ff89405b4b0403961ad7e7dcadfd22aafde3370cc"
+          "sha256": "0262367be3e5de810d9bdba27128a9eea79d4056fea6a3a3bd9df54e18d64406"
         }
       ]
     }

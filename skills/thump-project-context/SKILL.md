@@ -2,7 +2,7 @@
 name: thump-project-context
 description: Inicializa, retoma, mantiene o audita el contexto del proyecto en cinco documentos de contexto y las bases ARCHITECTURE.md y UI_GUIDE.md. Úsalo al iniciar o continuar trabajo y cerrar tareas con evidencia; al retomar contrasta handoff, Changelog y notas de la entrega con el estado actual para separar lo hecho, comprobado y pendiente. Conecta las fuentes sin duplicarlas ni autorizar trabajo pendiente.
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
 ---
 
 # /thump-project-context
@@ -30,7 +30,7 @@ Lee las instrucciones aplicables de carpetas superiores y los `AGENTS.md` espec�
 | `VALIDATION.md` | Criterios de aceptación, pruebas proporcionales al cambio, evidencia requerida y condiciones de entrega. | Antes de implementar para elegir pruebas; antes de entregar para valorar resultados. | Cambio del criterio, método de comprobación o recorrido que debe verificarse. |
 | `BACKLOG.md` | Actividades, prioridad, estado, criterio de cierre y evidencia. No duplica reglas ni informes. | Al comenzar y retomar trabajo; antes del cierre. | Hallazgo pertinente, cambio de estado, bloqueo, validación, cierre o descarte justificado. |
 
-ARCHITECTURE.md y UI_GUIDE.md son las otras dos entradas iniciales. Su contenido técnico y visual pertenece a thump-architecture y thump-ui-consistency. La inicialización sólo crea bases identificadas como pendientes, o índices a fuentes existentes; no acredita diseño aprobado ni implementación.
+ARCHITECTURE.md y UI_GUIDE.md son las otras dos entradas iniciales. Su contenido técnico y visual pertenece a thump-architecture y thump-content-composition. La inicialización sólo crea bases identificadas como pendientes, o índices a fuentes existentes; no acredita diseño aprobado ni implementación.
 
 Orden de consulta: `AGENTS.md` → actividad pertinente de `BACKLOG.md` → reglas aplicables de `MEMORY.md` → lecciones pertinentes de `LESSONS.md` → criterios de `VALIDATION.md`. No hace falta releerlo todo después de cada acción; vuelve a consultar si cambia el alcance, se modifica un documento o se pierde el contexto relevante. Incluye este orden y los enlaces en AGENTS.
 
@@ -74,7 +74,7 @@ El resumen de retoma enlaza las fuentes, sin convertirse en otro historial factu
 AGENTS sólo indica cuándo consultar y actualizar cada fuente. Antes de crear, modificar o revisar UI, exige leer `UI_GUIDE.md`; antes de trabajar en estructura, contratos, datos, dependencias o principios técnicos, exige leer `ARCHITECTURE.md`. Conserva las instrucciones de ámbito de subcarpetas. No copies paletas, catálogos de componentes, diagramas, capas ni estándares técnicos dentro de AGENTS.
 
 - Las guías son entradas estables del proyecto. Si ya existe un sistema visual (`MASTER.md`, `DESIGN.md`) o documentación arquitectónica, la guía puede enlazar esas fuentes y delimitar responsabilidades sin duplicar sus reglas.
-- Al inicializar, crea las guías faltantes con sus bases mínimas y enlaces reales desde AGENTS. Distingue archivo existente de contenido desarrollado: un esqueleto sigue pendiente. Si existen fuentes técnicas o visuales vigentes, enlázalas y conserva su autoridad sin duplicarlas. No inventes decisiones, componentes, contratos o estándares. Antes del trabajo especializado, completa la guía dentro del alcance autorizado con `thump-architecture` o `thump-ui-consistency`. Si el proyecto no tiene interfaz, UI_GUIDE declara No aplica con su motivo conocido; no provoca trabajo de UI ni inventa ese motivo.
+- Al inicializar, crea las guías faltantes con sus bases mínimas y enlaces reales desde AGENTS. Distingue archivo existente de contenido desarrollado: un esqueleto sigue pendiente. Si existen fuentes técnicas o visuales vigentes, enlázalas y conserva su autoridad sin duplicarlas. No inventes decisiones, componentes, contratos o estándares. Antes del trabajo especializado, completa la guía dentro del alcance autorizado con `thump-architecture` o `thump-content-composition`. Si el proyecto no tiene interfaz, UI_GUIDE declara No aplica con su motivo conocido; no provoca trabajo de UI ni inventa ese motivo.
 - En una migración autorizada, mueve los detalles de AGENTS a la guía correspondiente conservando decisiones, referencias, alcance y antecedentes; después deja el enlace. No borres el contenido antes de verificar el destino. Una petición de sólo crear faltantes conserva AGENTS existente sin cambios.
 - El mantenimiento de contexto no rediseña interfaces ni refactoriza software. Las skills especializadas tampoco necesitan reejecutar este skill para modificar una actividad: respetan el mismo contrato de BACKLOG.
 
@@ -88,7 +88,7 @@ No hay una cadena obligatoria de invocaciones. Descubre y lee la skill aplicable
 | --- | --- |
 | Iniciar o retomar contexto, seguir y cerrar actividad | thump-project-context; cinco documentos de contexto y dos bases especializadas |
 | Construir o cambiar estructura, datos y contratos, incluida organización técnica de UI | thump-architecture; ARCHITECTURE.md y contratos existentes |
-| Crear o extender UI coherente desde la primera superficie | thump-ui-consistency; UI_GUIDE.md y tokens/componentes efectivos |
+| Crear o modificar cualquier pantalla o componente desde la primera superficie | thump-content-composition; UI_GUIDE.md y tokens/componentes efectivos |
 | Ordenar transversalmente una UI existente con patrones dispersos | thump-ui-homologation, sólo dentro de una intervención autorizada; misma UI_GUIDE.md |
 | Registrar evolución y preparar comunicación de una entrega | thump-release-notes; Changelog interno y Release Notes públicas |
 | Transferir trabajo a otra sesión o agente | thump-handoff conserva el traspaso con enlaces, apoyado en handoff-doc; la siguiente sesión usa directamente thump-project-context en modo Retomar |
@@ -101,7 +101,7 @@ Cerrar una intervención no equivale a declarar completado su objetivo. Aplica e
 
 1. Contrasta resultado y criterio de cierre con la evidencia del alcance. Deja Por validar lo implementado sin comprobación suficiente y conserva un bloqueo con su siguiente acción. Separa resultado local, CI, despliegue y publicación.
 2. Actualiza sólo la actividad y documentos afectados: reglas aprobadas en MEMORY, prevención sustentada en LESSONS y cambios de criterio en VALIDATION. Los logs y resultados detallados van en evidencia enlazada; no conviertas VALIDATION en otro diario de ejecución.
-3. Si cambian estructura o interfaz, aplica el cierre de thump-architecture o thump-ui-consistency sobre sus guías y consumidores. No reinicies su implementación ni reejecutes toda la cadena; registra una vez cada hecho en su fuente principal.
+3. Si cambian estructura o interfaz, aplica el cierre de thump-architecture o thump-content-composition sobre sus guías y consumidores. No reinicies su implementación ni reejecutes toda la cadena; registra una vez cada hecho en su fuente principal.
 4. Para cambios relevantes, usa thump-release-notes para registrar el cambio en el historial interno existente o crear el registro en un destino autorizado apropiado. Prepara notas públicas cuando se solicite o forme parte de una entrega autorizada. Un push no confirma un despliegue; sólo registra disponibilidad y publicación con evidencia independiente. No generes notas por cada edición ni publiques como efecto del cierre.
 5. Al finalizar las notas definitivas o cerrar un release con thump-release-notes, el handoff forma parte del cierre por defecto, salvo exclusión del usuario. Si esa skill ya lo generó, comprueba su referencia y no vuelvas a crearlo. Fuera de ese cierre, si se solicita un traspaso o forma parte de la entrega, usa thump-handoff cuando esté disponible (o handoff-doc como alternativa) y respeta sus condiciones de destino. Conserva objetivo inmediato, cambios pendientes, comprobaciones con fecha/entorno, bloqueos y siguiente acción; enlaza las guías sin copiarlas. Si no hace falta traspaso, la entrega puede indicar cómo continuar sin crear otro archivo. La siguiente sesión retoma directamente con thump-project-context; no requiere otra skill de arranque.
 6. Revisa diff, enlaces, preservación de IDs e historial y ausencia de secretos. Entrega qué quedó hecho, comprobado y pendiente, y el siguiente paso dentro del permiso vigente. Sin hechos nuevos, no reescribas documentos ni cambies fechas.

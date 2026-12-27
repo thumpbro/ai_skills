@@ -1,4 +1,4 @@
 interface:
   display_name: "/thump-content-composition"
-  short_description: "Define y aplica jerarquías, secciones y paddings reutilizables"
-  default_prompt: "Usa $thump-content-composition para definir primero las reglas que falten, corregir la composición y verificar títulos, agrupación y espaciados reutilizables entre pantallas."
+  short_description: "Composición, componentes y consistencia visual de interfaces"
+  default_prompt: "Usa $thump-content-composition para organizar esta pieza. En interfaces, define primero las reglas de composición, aplica el sistema visual y verifica el resultado en los tamaños y estados pertinentes."

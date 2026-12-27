@@ -9,9 +9,9 @@ Alcance: referencia personal compartida para iniciar, mantener, entregar y retom
 | --- | --- | --- | --- |
 | 1 | `/thump-project-context` — Inicializar | Inicializa el contexto de este sistema de reservas y completa la información conocida. | Siete documentos: AGENTS, MEMORY, LESSONS, VALIDATION, BACKLOG, ARCHITECTURE y UI_GUIDE. Conserva los existentes; las dos guías especializadas nuevas quedan como bases pendientes. |
 | 2 | `/thump-architecture` | Define e implementa la base autorizada para salas, reservas, permisos y prevención de solapamientos. | Estructura y contratos funcionales comprobados dentro del alcance; ARCHITECTURE refleja decisiones, implementación y límites. |
-| 3 | `/thump-ui-consistency` | Construye el formulario de reserva con estados, errores y adaptación, respetando los contratos y decisiones aprobadas. | UI real y consumidores comprobados; UI_GUIDE identifica fuentes, componentes, patrones y pendientes. |
+| 3 | `/thump-content-composition` | Define primero títulos, secciones, grupos y espaciados reutilizables. Construye el formulario de reserva con componentes compartidos, estados, errores y adaptación. Verifica el resultado renderizado. | UI real y consumidores comprobados; UI_GUIDE identifica fuentes, componentes, patrones y pendientes. |
 
-Architecture y UI Consistency pueden requerir iteraciones entre sí. No amplíes el proyecto ni instales herramientas por completar una secuencia. Si sólo se autoriza documentación o propuesta, no implementes los ejemplos. En proyectos sin interfaz, UI_GUIDE puede declarar No aplica con motivo contrastado y se omite el trabajo visual.
+Architecture y Content Composition pueden requerir iteraciones entre sí. No amplíes el proyecto ni instales herramientas por completar una secuencia. Si sólo se autoriza documentación o propuesta, no implementes los ejemplos. En proyectos sin interfaz, UI_GUIDE puede declarar No aplica con motivo contrastado y se omite el trabajo visual.
 
 ## Mantener y cerrar una actividad
 
@@ -54,7 +54,7 @@ Preparar notas no despliega ni publica. Confirma disponibilidad con evidencia de
 
 ## Proyectos existentes con UI dispersa
 
-Usa `/thump-ui-homologation` sólo cuando el objetivo autorizado sea ordenar transversalmente una interfaz existente. Conserva funciones, contratos y fuentes, migra consumidores y comprueba recorridos. El resultado se mantiene después con `/thump-ui-consistency` sobre la misma UI_GUIDE. No es una etapa obligatoria de los proyectos nuevos.
+Usa `/thump-ui-homologation` sólo cuando el objetivo autorizado sea ordenar transversalmente una interfaz existente. Conserva funciones, contratos y fuentes, migra consumidores y comprueba recorridos. El resultado se mantiene después con `/thump-content-composition` sobre la misma UI_GUIDE. No es una etapa obligatoria de los proyectos nuevos.
 
 ## Cómo reutilizar esta guía
 

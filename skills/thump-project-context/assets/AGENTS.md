@@ -10,7 +10,7 @@ Alcance: este proyecto y las instrucciones específicas de sus subcarpetas.
 2. Consulta la actividad pertinente de [BACKLOG.md](BACKLOG.md).
 3. Lee las reglas de [MEMORY.md](MEMORY.md) y las lecciones pertinentes de [LESSONS.md](LESSONS.md).
 4. Define la comprobación con [VALIDATION.md](VALIDATION.md).
-5. Antes de cualquier trabajo de UI, consulta [UI_GUIDE.md](UI_GUIDE.md). Si es una base pendiente, desarrolla su contenido con thump-ui-consistency dentro del alcance autorizado. Si declara No aplica, contrasta si el nuevo alcance incorpora interfaz.
+5. Antes de cualquier trabajo de UI, consulta [UI_GUIDE.md](UI_GUIDE.md). Al crear o modificar una interfaz aplica `thump-content-composition` desde el primer elemento. Completa primero las reglas de composición que falten en la guía y en los estilos compartidos. Después implementa y comprueba el resultado. En auditorías solo informa hallazgos. Si declara No aplica, contrasta si el nuevo alcance incorpora interfaz.
 6. Antes de trabajar en arquitectura, contratos, datos, dependencias o principios técnicos, consulta [ARCHITECTURE.md](ARCHITECTURE.md). Si es una base pendiente, desarrolla su contenido con thump-architecture dentro del alcance autorizado.
 
 Las guías especializadas deben enlazar sus fuentes efectivas. AGENTS no contiene estilos, catálogos de componentes ni detalles de arquitectura. Vuelve a consultar si cambian alcance, instrucciones o contexto; los nombres de archivo no garantizan su carga automática.
@@ -28,7 +28,7 @@ Al cerrar, compara el resultado con el criterio y actualiza sólo las fuentes af
 ## Skills especializadas
 
 - thump-architecture construye o mantiene estructura y contratos en ARCHITECTURE.md.
-- thump-ui-consistency construye y extiende UI en UI_GUIDE.md y sus componentes efectivos desde el inicio.
+- thump-content-composition construye y extiende UI en UI_GUIDE.md y sus componentes efectivos desde el inicio.
 - thump-ui-homologation se reserva para consolidaciones autorizadas de interfaces existentes; comparte UI_GUIDE.md y no es un paso obligatorio.
 
 Lee la skill pertinente si está disponible; su nombre no garantiza disponibilidad ni ejecución. No dupliques reglas entre documentos ni supongas carga automática en otro cliente.

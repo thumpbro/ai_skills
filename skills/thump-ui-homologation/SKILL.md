@@ -1,8 +1,8 @@
 ---
 name: thump-ui-homologation
-description: Reconstruye desde el código y homologa la UI y UX de sistemas ya construidos, aunque no tengan brief ni sistema de diseño documentado. Úsalo para consolidar patrones dispersos y reorganizar interfaces existentes dentro del alcance solicitado; deja una base para mantener con thump-ui-consistency. No es la ruta habitual para un cambio aislado ni para crear un producto desde cero.
+description: Reconstruye desde el código y homologa la UI y UX de sistemas ya construidos, aunque no tengan brief ni sistema de diseño documentado. Úsalo para consolidar patrones dispersos y reorganizar interfaces existentes dentro del alcance solicitado; deja una base para mantener con thump-content-composition. No es la ruta habitual para un cambio aislado ni para crear un producto desde cero.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # /thump-ui-homologation
@@ -12,12 +12,12 @@ Parte de una aplicación existente cuyo diseño puede estar disperso o sin docum
 ## Dos skills, una fuente
 
 - **thump-ui-homologation:** intervención para comprender y ordenar un sistema existente; puede consolidar tokens, componentes, layouts, secciones y recorridos dentro del alcance autorizado.
-- **thump-ui-consistency:** mantenimiento y extensión de la base resultante durante cambios posteriores. No ejecutes una homologación general por cada botón nuevo.
+- **thump-content-composition:** mantenimiento y extensión de la base resultante durante cambios posteriores. No ejecutes una homologación general por cada botón nuevo.
 - **UI_GUIDE.md:** entrada común al estándar efectivo; los valores viven en el código. ARCHITECTURE gobierna responsabilidades y contratos técnicos. No crees una guía rival ni un catálogo duplicado.
 
 La skill de consistencia existente también puede construir y consolidar UI: la distinción es el propósito y alcance de la intervención, no una prohibición técnica. No la modifiques para imponer esta división.
 
-En proyectos nuevos o extensiones ordinarias, thump-architecture y thump-ui-consistency aplican las prácticas preventivas de límites, fuentes compartidas, consumidores y comprobación. No se necesita ejecutar esta skill como etapa posterior obligatoria. Al cerrar una intervención existente, respeta el contrato de seguimiento y cierre de thump-project-context y registra cambios relevantes con thump-release-notes dentro del alcance autorizado.
+En proyectos nuevos o extensiones ordinarias, thump-architecture y thump-content-composition aplican las prácticas preventivas de límites, fuentes compartidas, consumidores y comprobación. No se necesita ejecutar esta skill como etapa posterior obligatoria. Al cerrar una intervención existente, respeta el contrato de seguimiento y cierre de thump-project-context y registra cambios relevantes con thump-release-notes dentro del alcance autorizado.
 
 ## Delimitar sin ampliar
 
@@ -76,9 +76,9 @@ Un build no acredita consistencia visual; una captura no acredita todo el compor
 
 Crea o actualiza UI_GUIDE.md conservando las guías válidas: puede ser un índice hacia fuentes existentes. Documenta identidad y alcance, decisiones/inferencias, fuentes reales de tokens, componentes y variantes, patrones UX, excepciones, evidencia y pendientes. Enlaza código; no copies manualmente valores y versiones que ya tienen fuente operativa.
 
-Antes del traspaso, descubre y lee **thump-ui-consistency** si está disponible. Aplica sus reglas de documentación, referencias y comprobación al resultado existente, sin reiniciar el diagnóstico ni ampliar la intervención. Si falta, deja la guía utilizable e informa el límite; no finjas haber aplicado la skill ni la instales automáticamente.
+Antes de modificar una superficie, consulta **thump-content-composition** y resuelve el contrato de composición. Al preparar el traspaso, reutiliza esa misma revisión. Aplica sus reglas de documentación, referencias y comprobación al resultado existente, sin reiniciar el diagnóstico ni ampliar la intervención. Si falta, deja la guía utilizable e informa el límite; no finjas haber aplicado la skill ni la instales automáticamente.
 
-Deja en AGENTS un enlace real a UI_GUIDE y una regla breve: consultar la guía y usar thump-ui-consistency para mantener o extender la UI; recurrir a thump-ui-homologation para una consolidación transversal solicitada. Conserva instrucciones y enlaces ajenos. Si AGENTS no existe, crea solo esa entrada mínima cuando se autorice implementar/documentar; no inicialices otros documentos por rutina.
+Deja en AGENTS un enlace real a UI_GUIDE y una regla breve: consultar la guía y usar thump-content-composition para mantener o extender la UI; recurrir a thump-ui-homologation para una consolidación transversal solicitada. Conserva instrucciones y enlaces ajenos. Si AGENTS no existe, crea solo esa entrada mínima cuando se autorice implementar/documentar; no inicialices otros documentos por rutina.
 
 Actualiza ARCHITECTURE solo si cambiaron estructura, responsabilidades o contratos técnicos. Mantén la actividad existente de seguimiento con cobertura y evidencia, sin borrar pendientes ni convertir propuestas en aprobaciones.
 
@@ -86,4 +86,4 @@ Actualiza ARCHITECTURE solo si cambiaron estructura, responsabilidades o contrat
 
 Informa qué se encontró, qué estándar se adoptó y con qué fundamento, qué se implementó, qué superficies se comprobaron y qué sigue pendiente. Incluye rutas reales a la guía y cambios principales.
 
-El cierre depende del alcance: una auditoría concluye con evidencia y recomendaciones; una homologación implementada exige consumidores reales y verificación. No declares homologado todo el sistema por completar un piloto o redactar una guía. A partir de esa base, los cambios ordinarios continúan con thump-ui-consistency; los pendientes no se convierten automáticamente en estándares.
+El cierre depende del alcance: una auditoría concluye con evidencia y recomendaciones; una homologación implementada exige consumidores reales y verificación. No declares homologado todo el sistema por completar un piloto o redactar una guía. A partir de esa base, los cambios ordinarios continúan con thump-content-composition; los pendientes no se convierten automáticamente en estándares.

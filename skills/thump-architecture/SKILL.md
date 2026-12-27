@@ -2,7 +2,7 @@
 name: thump-architecture
 description: Crea, construye y mantiene la arquitectura y principios técnicos de un proyecto, documentándolos en ARCHITECTURE.md con evidencia del código y decisiones. Úsalo para bases nuevas, cambios estructurales autorizados, consolidación de documentación o revisión de límites y contratos; no es una guía de estilo visual ni autoriza refactorizar al pedir sólo documentación.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # /thump-architecture
@@ -45,7 +45,7 @@ thump-project-context puede haber creado ARCHITECTURE.md como base pendiente o �
 
 Cuando el alcance incluya frontend, define y construye las responsabilidades de rutas, layouts, componentes compartidos, estado y acceso a datos que el recorrido actual necesite. Inspecciona consumidores antes de modificar contratos compartidos. Evita duplicar lógica de negocio o crear una jerarquía de capas para usos futuros.
 
-Coordina con thump-ui-consistency: ARCHITECTURE conserva responsabilidades y dependencias; UI_GUIDE conserva tokens, variantes y patrones de interacción. Reutiliza las decisiones y fuentes de cada una sin copiarlas. Comprueba un recorrido integrado y su recuperación ante fallos pertinentes antes de declarar funcional la base.
+Coordina con thump-content-composition: ARCHITECTURE conserva responsabilidades y dependencias; UI_GUIDE conserva tokens, variantes y patrones de interacción. Reutiliza las decisiones y fuentes de cada una sin copiarlas. Comprueba un recorrido integrado y su recuperación ante fallos pertinentes antes de declarar funcional la base.
 
 Estas prácticas se aplican al construir, sin esperar una homologación posterior ni ejecutar thump-ui-homologation como paso obligatorio. Esa skill queda para ordenar interfaces existentes dentro de una intervención solicitada. El diseño inicial reduce desviaciones, pero no acredita ausencia de deuda ni reemplaza la verificación.
 

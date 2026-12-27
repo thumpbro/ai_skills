@@ -6,14 +6,14 @@ Colección personal de skills Thump para organizar proyectos, decisiones de arqu
 
 | Skill | Versión | Uso |
 |---|---|---|
-| [thump-architecture](skills/thump-architecture/SKILL.md) | 1.1.1 | Definir y mantener las decisiones de arquitectura. |
-| [thump-content-composition](skills/thump-content-composition/SKILL.md) | 1.3.0 | Organizar contenido, lectura y acciones. |
+| [thump-architecture](skills/thump-architecture/SKILL.md) | 1.1.2 | Definir y mantener las decisiones de arquitectura. |
+| [thump-content-composition](skills/thump-content-composition/SKILL.md) | 2.0.0 | Componer contenido y construir, documentar y verificar interfaces. |
 | [thump-handoff](skills/thump-handoff/SKILL.md) | 1.1.1 | Preparar la continuidad del trabajo para otra sesión. |
-| [thump-project-context](skills/thump-project-context/SKILL.md) | 2.3.0 | Iniciar o retomar un proyecto y registrar su estado. |
-| [thump-release-notes](skills/thump-release-notes/SKILL.md) | 1.3.1 | Registrar cambios internos y preparar notas para usuarios. |
+| [thump-project-context](skills/thump-project-context/SKILL.md) | 2.3.1 | Iniciar o retomar un proyecto y registrar su estado. |
+| [thump-release-notes](skills/thump-release-notes/SKILL.md) | 1.3.2 | Registrar cambios internos y preparar notas para usuarios. |
 | [thump-skill-manager](skills/thump-skill-manager/SKILL.md) | 1.1.1 | Distribuir y verificar las skills entre clientes. |
 | [thump-ui-consistency](skills/thump-ui-consistency/SKILL.md) | 1.1.1 | Construir interfaces con patrones coherentes. |
-| [thump-ui-homologation](skills/thump-ui-homologation/SKILL.md) | 1.0.1 | Consolidar interfaces de proyectos existentes. |
+| [thump-ui-homologation](skills/thump-ui-homologation/SKILL.md) | 1.0.2 | Consolidar interfaces de proyectos existentes. |
 
 ## Contenido
 
@@ -22,7 +22,7 @@ Cada carpeta en `skills/` incluye `SKILL.md` y sus recursos: plantillas, referen
 ## Uso y continuidad
 
 1. Consulta `thump-project-context` al iniciar o retomar un proyecto.
-2. Aplica arquitectura, consistencia de interfaz o composición de contenido según la tarea.
+2. Aplica `thump-architecture` para las decisiones técnicas. Usa `thump-content-composition` para componer piezas y para crear o modificar interfaces desde la definición de reglas hasta la verificación visual.
 3. Usa `thump-ui-homologation` cuando se solicite consolidar un proyecto existente.
 4. Prepara las notas de cada entrega con `thump-release-notes` y conserva el contexto de continuidad con `thump-handoff`.
 

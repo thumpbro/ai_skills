@@ -2,7 +2,7 @@
 name: thump-release-notes
 description: Mantiene CHANGELOG.md acumulativo para control interno y redacta Release Notes por versión o fecha listas para una página de actualizaciones, con fechas, novedades, mejoras y corrección de errores. Úsalo al registrar cambios, preparar una versión o auditar el historial. Al finalizar las notas de una entrega coordina su handoff. Separa implementación, disponibilidad y publicación; no publica ni despliega por sí solo.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # /thump-release-notes
@@ -77,7 +77,7 @@ Si una skill de apoyo no está disponible, indica esa limitación fuera de las R
 
 - `thump-project-context` conserva reglas, lecciones, validación y actividades. Enlaza sus entradas pertinentes; el changelog no es otro backlog ni otra copia de MEMORY.
 - `thump-architecture` conserva estructura, contratos y decisiones técnicas. Enlaza ARCHITECTURE o el ADR aplicable sin reproducir su contenido completo.
-- thump-ui-consistency y thump-ui-homologation conservan el estándar visual en UI_GUIDE; enlaza la fuente pertinente desde el registro interno sin llevar esos detalles a las notas públicas.
+- thump-content-composition y thump-ui-homologation conservan el estándar visual en UI_GUIDE; enlaza la fuente pertinente desde el registro interno sin llevar esos detalles a las notas públicas.
 - El cierre de thump-project-context puede pedir registrar cambios relevantes. Reutiliza el historial y los IDs; no reinicialices contexto ni generes notas por cada edición. Un push no acredita despliegue ni publicación.
 - `thump-handoff` transfiere trabajo entre sesiones, incluso sin un release. Puede enlazar las entradas internas y notas pertinentes; no copies el handoff en el historial ni los pendientes de trabajo en las notas públicas. Mantén ambas skills separadas; al finalizar la preparación de las notas de una entrega o cerrar el release, aplica automáticamente thump-handoff según el procedimiento de cierre de abajo, salvo exclusión del usuario.
 - Si una discrepancia pertenece a esas guías, señálala y referencia el seguimiento existente. No cambies una regla, una decisión, el código o el estado de una actividad como efecto lateral de redactar notas.
