@@ -1,13 +1,13 @@
 ---
 name: thump-skill-manager
-description: Mantiene una fuente editable por skill y verifica sus destinos. Aplícala al crear o modificar archivos de cualquier skill thump-* para actualizar también thumpbro/ai_skills y su ficha privada de Claude. Úsala asimismo para instalar, auditar o retirar skills en los agentes de Saúl.
+description: Mantiene una fuente editable por skill y verifica sus destinos. Aplícala al crear o modificar archivos de cualquier skill thump-* para actualizar también thumpbro/ai_skills y su ficha privada de Claude. Al modificar thump-writing, sincroniza automáticamente su regla en las instrucciones personales de ChatGPT web y Claude sin alterar las demás preferencias. Úsala asimismo para instalar, auditar o retirar skills en los agentes de Saúl.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # /thump-skill-manager
 
-Gestiona una sola fuente editable por skill. Para la familia `thump-*`, mantén sus enlaces en la Mac, la versión en **`thumpbro/ai_skills`, rama `main`**, y la ficha privada de Claude. Una modificación termina cuando los tres destinos están comprobados. Trabaja sobre las skills afectadas; una petición sobre toda la familia incluye los nombres propios con el prefijo `thump-`.
+Gestiona una sola fuente editable por skill. Para la familia `thump-*`, mantén sus enlaces en la Mac, la versión en **`thumpbro/ai_skills`, rama `main`**, y la ficha privada de Claude. Una modificación termina cuando se comprueban todos los destinos aplicables. Para thump-writing incluye las instrucciones personales de ChatGPT web y Claude. Trabaja sobre las skills afectadas; una petición sobre toda la familia incluye los nombres propios con el prefijo `thump-`.
 
 ## Aplicación al modificar Thump
 
@@ -78,6 +78,27 @@ python3 scripts/registry.py confirm NOMBRE --sha256 HUELLA --url "URL_DE_CLAUDE"
 python3 scripts/registry.py audit NOMBRE
 ```
 
+### Sincronización de las instrucciones de redacción
+
+Siempre que cambie **thump-writing**, incluida una referencia, patrón o metadato, ejecuta también este paso en el mismo encargo sin esperar que el usuario lo pida de nuevo. `distribution.py prepare` declara `required_instructions` y el registro vigila la huella completa. Una auditoría de solo lectura informa las diferencias sin escribir. En una actualización reanuda los destinos pendientes, aunque GitHub y el paquete de Claude ya estén confirmados. Cambiar otra skill o usar Writing para redactar no activa esta operación.
+
+1. Lee la fuente vigente de Writing, sus patrones y la diferencia respecto a la entrega anterior. Prepara un único resumen autónomo y fiel en una sola línea para las dos cuentas. Incorpora cada regla añadida o corregida y retira lo que haya dejado de aplicar. Respeta el idioma, la voz, excepciones, condiciones y revisión única. No incluyas ejemplos privados, rutas locales ni instrucciones de mantenimiento. La versión se obtiene de la fuente. Si ya se verificó una cuenta para esa huella, reutiliza su resumen exacto. Nunca conviertas la preferencia en otra fuente editable.
+2. Usa el cliente autenticado o su interfaz. Confirma la cuenta personal de Saúl. En **ChatGPT web**, abre Personalización, Instrucciones personalizadas, Editar ChatGPT. Usa únicamente el campo de instrucciones de ChatGPT. Excluye Codex Cloud, Dot, nombre, ocupación, información personal, estilo y memoria. En **Claude**, abre Settings, Your Claude, Instructions for Claude. La instalación de la ficha de Claude es un paso independiente. No cambies opciones de memoria, permisos, conectores ni otras preferencias.
+3. Lee de nuevo el campo completo en cada cuenta y mantenlo en memoria de la interfaz. Encuentra una sola línea que empiece por `Redacción predeterminada (thump-writing `, después de su posible sangría o numeración. Aísla solo ese bloque y conserva exactamente el prefijo, la numeración, los saltos de línea y el sufijo. No uses posiciones fijas, coincidencias parciales ni reemplazos globales. Si falta la regla, hay dos, cambió manualmente o la cuenta es dudosa, registra el destino pendiente y conserva el contenido. No añadas otra regla por tu cuenta.
+4. Calcula el espacio disponible para el bloque descontando el resto del campo del límite visible, en unidades UTF-16. Si la interfaz no indica límite, usa un presupuesto conservador de 1500 unidades para el campo de ChatGPT y comprueba la validación del cliente en ambas cuentas. Planifica ambos destinos antes de guardar. Ajusta solamente el resumen si hace falta. Si no cabe sin perder una condición, informa del problema. Envía al gestor por entrada estándar un JSON con `before` (bloque exacto sin número), `summary` (resumen sin encabezado) y `limit` (espacio disponible para el bloque si se conoce). Mantén las preferencias ajenas en la interfaz, fuera de los comandos, las entregas y los registros.
+
+```sh
+python3 scripts/registry.py plan-instructions thump-writing --destination DESTINO --sha256 HUELLA_GITHUB
+python3 scripts/registry.py confirm-instructions thump-writing --destination DESTINO --sha256 HUELLA_GITHUB
+python3 scripts/registry.py pending-instructions thump-writing --destination DESTINO
+```
+
+5. Sustituye DESTINO por `chatgpt` o `claude` y usa la huella completa `github_sha256` de la entrega de Writing. El plan devuelve `block` y `changed`. Comprueba justo antes de escribir que el campo completo coincide con la lectura inicial. Si cambió fuera del bloque, relee y recalcula sobre ese texto. Si el bloque ya coincide, omite la escritura. De lo contrario, cambia únicamente el tramo aislado por `block`. Comprueba el resultado antes de guardar y descarta la edición si se recortó o alteró algo más.
+6. Vuelve a abrir cada preferencia tras guardar. Compara el campo íntegro con el resultado previsto y comprueba los otros campos sin cambiarlos. Para confirmar, usa el JSON del plan y añade `observed` con el bloque leído de nuevo y `outside_unchanged: true` únicamente después de verificar lo demás. No uses el texto planeado como prueba de lectura. Los comprobantes contienen huellas, versión y fecha. No guardan el contenido de las preferencias.
+7. Si no puedes acceder, falta una sesión o la comparación falla, usa `pending-instructions` solo para el destino afectado. No simules confirmaciones ni reviertas cambios manuales. Continúa lo que sí se pueda verificar. Reintenta lo pendiente al reanudar y termina con la auditoría de Writing. Si se pide una prueba funcional, usa datos ficticios en chats temporales sin nombrar la skill y revisa el resultado contra el patrón cambiado.
+
+La migración de las dos reglas históricas solo admite, antes del primer comprobante de cada cuenta, un objeto `initial` con `text` y `sha256` de la versión anterior conocida y autorizada. No derives la huella de una edición desconocida. Una vez adoptadas, usa siempre el comprobante del registro. La configuración se sincroniza por el agente que ejecuta la entrega. Los scripts locales no inician sesiones ni guardan credenciales.
+
 ### Cierre de una modificación
 
 Haz una última auditoría después de descargar `main`:
@@ -86,7 +107,7 @@ Haz una última auditoría después de descargar `main`:
 python3 scripts/registry.py audit NOMBRE --git-dir "GIT_DIR" --json
 ```
 
-Un resultado `pending: false` exige enlaces válidos, una copia de Claude cotejada con la fuente actual y GitHub coincidente. Los comprobantes son independientes: una carga correcta en Claude no confirma GitHub ni a la inversa. Una edición posterior cambia la huella del destino correspondiente y vuelve a marcarlo pendiente. Si hubo una entrega parcial, conserva el comprobante válido y reintenta solo lo pendiente. No cierres con «sincronizado» mientras falte un destino.
+Un resultado `pending: false` exige enlaces válidos, una copia de Claude cotejada con la fuente actual y GitHub coincidente. Los comprobantes son independientes: una carga correcta en Claude no confirma GitHub ni a la inversa. Para thump-writing, comprueba además que instructions.chatgpt e instructions.claude estén al día y que instructions_pending sea falso. Una edición posterior cambia la huella del destino correspondiente y vuelve a marcarlo pendiente. Si hubo una entrega parcial, conserva el comprobante válido y reintenta solo lo pendiente. No cierres con «sincronizado» mientras falte un destino.
 
 ## Baja en todos los destinos
 
@@ -102,6 +123,6 @@ Para una baja total solicitada de una Thump, retira también su carpeta y entrad
 
 Haz esta revisión cuando Saúl ejecute el gestor. Incluye las ediciones directas de Finder desde la última verificación. Ejecuta `python3 scripts/registry.py audit` para revisar el inventario, o pasa un nombre para limitarlo. `--json` distingue `claude_pending`, `github_pending` y los perfiles locales. El registro se resuelve junto a la fuente real en `Skills/Estado/distribucion.json`; `--registry` o `THUMP_SKILL_REGISTRY` permiten elegirlo expresamente. En otros equipos usa el almacenamiento personal de Thump. El registro queda fuera de los paquetes y de GitHub.
 
-Sin `--git-dir`, la auditoría compara las huellas actuales con los últimos comprobantes guardados; informa su fecha y no afirma haber consultado GitHub en vivo. Para comprobar el contenido remoto, descarga primero `main` y pasa `--git-dir`. Vuelve a abrir el catálogo de Claude para una comprobación en vivo. Si falta la fuente, distingue una baja registrada de un archivo movido o de un equipo desconectado. Conserva y comunica los pendientes.
+Sin `--git-dir`, la auditoría compara las huellas actuales con los últimos comprobantes guardados; informa su fecha y no afirma haber consultado GitHub en vivo. Para comprobar el contenido remoto, descarga primero `main` y pasa `--git-dir`. Vuelve a abrir el catálogo de Claude para una comprobación en vivo. El estado de las instrucciones indica la última lectura comprobada. Para auditar las preferencias en vivo relee los dos campos. Si falta la fuente, distingue una baja registrada de un archivo movido o de un equipo desconectado. Conserva y comunica los pendientes.
 
 Informa por plataforma si quedó visible en su catálogo, si únicamente comprobaste sus archivos, cuándo verificaste la copia de cuenta y qué destino falta. Cuando sea posible, usa el listado real de skills de la app ChatGPT y del CLI Codex. En Claude Code usa su listado de comandos desde una carpeta vacía. Si Cursor tiene solo un perfil instalado, informa que la prueba de interfaz queda pendiente. Una copia de Claude confirmada en la cuenta personal cubre Chat y Cowork en esa cuenta.

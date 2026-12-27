@@ -1,4 +1,4 @@
 interface:
   display_name: "/thump-skill-manager"
-  short_description: "Sincroniza Thump entre agentes, GitHub y Claude"
-  default_prompt: "Usa $thump-skill-manager para actualizar la fuente, thumpbro/ai_skills y la copia de Claude, y verificar cada destino."
+  short_description: "Sincroniza Thump y las reglas de ChatGPT y Claude"
+  default_prompt: "Usa $thump-skill-manager para actualizar la fuente, thumpbro/ai_skills y la copia de Claude, y verificar cada destino. Al cambiar thump-writing sincroniza también su regla personal en ChatGPT web y Claude sin alterar las demás preferencias."

@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 sys.dont_write_bytecode = True
 import manage
 import distribution
+import preferences
 
 
 def default_registry():
@@ -117,6 +118,28 @@ def change(skills, args):
         set_intent(entry, "present", source)
         return
     entry = known(skills, args.name)
+    if args.action in ("plan-instructions", "confirm-instructions", "pending-instructions"):
+        if args.name != preferences.NAME or entry["desired"] != "present":
+            raise ValueError("Solo se gestionan instrucciones para thump-writing activa.")
+        if args.action == "pending-instructions":
+            entry.setdefault("instructions_pending", {})[args.destination] = timestamp()
+            return
+        source = Path(entry["source"])
+        info = distribution.catalog_entry(source)
+        sha = distribution.fingerprints(source)["github_sha256"]
+        if info["name"] != args.name or args.sha256 != sha:
+            raise ValueError("La fuente cambió. Prepara otra entrega.")
+        confirm = args.action == "confirm-instructions"
+        data = json.load(sys.stdin)
+        result = preferences.operation(entry, args.destination, sha, info["version"], data, confirm)
+        if not confirm:
+            return result
+        if distribution.fingerprints(source)["github_sha256"] != sha:
+            raise ValueError("La fuente cambió durante la comprobación.")
+        result.update(observed_at=timestamp(), evidence="ui-readback")
+        entry.setdefault("instructions", {})[args.destination] = result
+        entry.get("instructions_pending", {}).pop(args.destination, None)
+        return
     if args.action == "retire":
         set_intent(entry, "absent", entry["source"])
         return
@@ -240,8 +263,19 @@ def audit_record(name, entry, home, projects, git_dir=None):
             local.append({"profile": label, "path": str(path), "status": state, "pending": not ok})
     except (OSError, RuntimeError, ValueError) as error:
         local.append({"profile": "Perfiles locales", "status": str(error), "pending": True})
+    row["instructions_pending"] = False
+    if name == preferences.NAME and entry["desired"] == "present":
+        try:
+            sha = distribution.fingerprints(source)["github_sha256"]
+        except (OSError, ValueError, RuntimeError):
+            sha = None
+        row["instructions"] = preferences.audit(entry, sha)
+        for target in entry.get("instructions_pending", {}):
+            if target in row["instructions"]:
+                row["instructions"][target]["pending"] = True
+        row["instructions_pending"] = any(v["pending"] for v in row["instructions"].values())
     row["local"] = local
-    row["pending"] = row["claude_pending"] or row["github_pending"] or any(result["pending"] for result in local)
+    row["pending"] = row["instructions_pending"] or row["claude_pending"] or row["github_pending"] or any(result["pending"] for result in local)
     return row
 
 
@@ -251,6 +285,13 @@ def cli():
     path_arg.add_argument("--registry", type=Path, default=argparse.SUPPRESS)
     parser.add_argument("--registry", type=Path, default=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="action", required=True)
+    for action in ("plan-instructions", "confirm-instructions", "pending-instructions"):
+        command = commands.add_parser(action, parents=[path_arg])
+        command.add_argument("name", choices=(preferences.NAME,))
+        command.add_argument("--destination", choices=preferences.TARGETS, required=True)
+        if action != "pending-instructions":
+            command.add_argument("--sha256", type=sha256, required=True,
+                                 help="github_sha256 actual. Datos de la interfaz por JSON en stdin.")
     for action in ("track", "retire", "confirm", "confirm-removed", "confirm-github", "confirm-github-removed", "audit"):
         command = commands.add_parser(action, parents=[path_arg])
         command.add_argument("name", type=skill_name, nargs="?" if action == "audit" else None)
@@ -284,6 +325,9 @@ def main():
     args = cli()
     path = getattr(args, "registry", None) or default_registry()
     path = path.expanduser().absolute()
+    if args.action == "plan-instructions":
+        print(json.dumps(change(read_registry(path)["skills"], args), ensure_ascii=False))
+        return 0
     if args.action == "audit":
         skills = read_registry(path)["skills"]
         names = [args.name] if args.name else sorted(skills)
@@ -299,6 +343,9 @@ def main():
             for row in rows:
                 print("{} · Claude Mac: {}".format(row["name"], row["detail"]))
                 print("  GitHub: " + row["github"]["detail"])
+                for dest, state in row.get("instructions", {}).items():
+                    print("  Instrucciones de {} · {}".format(dest,
+                          "pendientes" if state["pending"] else "verificadas " + state["observed_at"]))
                 print("  " + " | ".join("{}: {}".format(dest["profile"], dest["status"]) for dest in row["local"]))
         else:
             print("El inventario todavía está vacío.")

@@ -11,7 +11,7 @@ Colección personal de skills Thump para organizar proyectos, decisiones de arqu
 | [thump-handoff](skills/thump-handoff/SKILL.md) | 1.1.1 | Preparar la continuidad del trabajo para otra sesión. |
 | [thump-project-context](skills/thump-project-context/SKILL.md) | 2.4.0 | Iniciar o retomar un proyecto y registrar su estado. |
 | [thump-release-notes](skills/thump-release-notes/SKILL.md) | 1.4.0 | Registrar cambios internos y preparar notas para usuarios. |
-| [thump-skill-manager](skills/thump-skill-manager/SKILL.md) | 1.1.1 | Distribuir y verificar las skills entre clientes. |
+| [thump-skill-manager](skills/thump-skill-manager/SKILL.md) | 1.2.0 | Distribuir las skills y sincronizar las instrucciones de redacción en ChatGPT y Claude. |
 | [thump-ui-homologation](skills/thump-ui-homologation/SKILL.md) | 1.0.2 | Consolidar interfaces de proyectos existentes. |
 | [thump-writing](skills/thump-writing/SKILL.md) | 1.1.0 | Redactar y revisar textos con la voz del autor y mantener sus preferencias. |
 
@@ -28,7 +28,7 @@ Cada carpeta en `skills/` incluye `SKILL.md` y sus recursos: plantillas, referen
 
 Configura `thump-writing` en las instrucciones personales de cada agente para aplicarla por defecto al redactar, editar o resumir textos. Composición y notas de versión integran esa revisión una sola vez. Para guardar un patrón nuevo en la colección, usa `thump-skill-manager`.
 
-El flujo detallado está en [la guía práctica](skills/thump-project-context/references/flujo-practico.md). La instalación y distribución se documentan en [thump-skill-manager](skills/thump-skill-manager/SKILL.md).
+El flujo detallado está en [la guía práctica](skills/thump-project-context/references/flujo-practico.md). Al actualizar thump-writing, el gestor comprueba por separado su regla en las instrucciones de ChatGPT web y Claude. La instalación y distribución se documentan en [thump-skill-manager](skills/thump-skill-manager/SKILL.md).
 
 ## Portabilidad
 

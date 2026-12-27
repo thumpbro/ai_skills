@@ -11,6 +11,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import package_claude as package
+import preferences
 
 REPOSITORY = "thumpbro/ai_skills"
 BRANCH = "main"
@@ -202,6 +203,8 @@ def prepare(source, output, git_dir=None, commit=None):
                 "claude_package": str(archive), "package_sha256": archive_sha,
                 "github_directory": str(github_root), "obsolete_github_paths": obsolete,
                 "catalog_entry": catalog_entry(source)}
+    if name == preferences.NAME:
+        manifest["required_instructions"] = list(preferences.TARGETS)
     (output / "delivery.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest
 

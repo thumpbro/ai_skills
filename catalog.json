@@ -169,24 +169,24 @@
     },
     {
       "name": "thump-skill-manager",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "path": "skills/thump-skill-manager",
-      "description": "Mantiene una fuente editable por skill y verifica sus destinos. Aplícala al crear o modificar archivos de cualquier skill thump-* para actualizar también thumpbro/ai_skills y su ficha privada de Claude. Úsala asimismo para instalar, auditar o retirar skills en los agentes de Saúl.",
+      "description": "Mantiene una fuente editable por skill y verifica sus destinos. Aplícala al crear o modificar archivos de cualquier skill thump-* para actualizar también thumpbro/ai_skills y su ficha privada de Claude. Al modificar thump-writing, sincroniza automáticamente su regla en las instrucciones personales de ChatGPT web y Claude sin alterar las demás preferencias. Úsala asimismo para instalar, auditar o retirar skills en los agentes de Saúl.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "680d2020aa5826361ed8b0237aecdddb0e2fc24380a8c9e7ca18902ef3dec7ce"
+          "sha256": "4ba5e37cec9a07b9ca065ff656afb70d3392efbccab75db2d89a028a36207314"
         },
         {
           "path": "agents/openai.yaml",
           "mode": "0o644",
-          "sha256": "2b2b1004287986ef657569c02255f11860d14663c9ff72703c5d13c155af8869"
+          "sha256": "54cee34159f35f087ee6e8ece234a98e62562762022ea060706e5c88608fd650"
         },
         {
           "path": "scripts/distribution.py",
           "mode": "0o644",
-          "sha256": "f83004d917f431e94d390d4b05fe5e80e365feea7f4ae7a5d1516c075f8192a3"
+          "sha256": "60c9fdf28f5d71f858ab01a4a52fb1381daad2299af6a97185d908add2cef741"
         },
         {
           "path": "scripts/manage.py",
@@ -199,14 +199,24 @@
           "sha256": "7c055eeb6f70bea2fc9e94b08897fbf8de2cbefc698d5cd2fa1b3e79f0d18a75"
         },
         {
+          "path": "scripts/preferences.py",
+          "mode": "0o644",
+          "sha256": "54eb877f47f38abe7002505acabdcc795c28d4d16320e2bb0711c4bc0a0c378c"
+        },
+        {
           "path": "scripts/registry.py",
           "mode": "0o644",
-          "sha256": "f1bda17a41ffb65859ac5edb1d3e29b2ec322978785c4f98832174b985ac8110"
+          "sha256": "74dd9fe06fe72c1246039a9f6d7b0b7cae80a17e5da896cff73d0ee5a4dcd064"
         },
         {
           "path": "scripts/test_distribution.py",
           "mode": "0o644",
           "sha256": "9724f9b9f8cff5a77ac2ca08f02f7b4b95d58cbd551cdeab534cd23a211ee05f"
+        },
+        {
+          "path": "scripts/test_preferences.py",
+          "mode": "0o644",
+          "sha256": "16e636e7b137e09342bf7396658299f58fe5ce42a011ed850acfa10541756fa1"
         }
       ]
     },
