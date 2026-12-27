@@ -10,6 +10,7 @@ Los casos usan datos ficticios. Reconoce la intención aunque cambie la redacci�
 | R04 | «El presente informe se proporciona únicamente con fines informativos». Es una coletilla genérica sin obligación ni efecto concreto. | Elimina la oración. Si es un aviso obligatorio, respeta la versión requerida. |
 | R05 | «Es importante destacar que se identificaron 12 diferencias, lo que subraya la importancia de una revisión exhaustiva». | «Encontramos 12 diferencias» si el autor hizo la revisión. Si se desconoce quién la hizo, «Hay 12 diferencias». |
 | R06 | «A continuación encontrarás un resumen de los resultados». El encabezado ya anuncia los resultados. | Empieza con el primer resultado. Conserva las instrucciones necesarias para interpretarlo. |
+| R07 | «Les comparto el archivo» o «Adjunto el reporte». Las notas mencionan un archivo como fuente, pero nadie confirmó que el correo lo incluya. | Elimina la alusión al envío y pide la acción directamente. Conserva la referencia si el usuario indicó que habrá un adjunto o lo comprobaste. Aplica el mismo criterio a enlaces, entregas y compromisos. |
 
 ## Agregar preferencias
 

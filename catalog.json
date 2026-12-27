@@ -237,7 +237,7 @@
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "510daf2cd3cacd61502e34f1a47fba86a8cf0f3dbeafbb04b4880156ad3eb5b6"
+          "sha256": "9ce910e6398ec8e15f133f2c6a9c71fde753cccf2483b5690ede059c8ba78547"
         },
         {
           "path": "agents/openai.yaml",
@@ -247,7 +247,7 @@
         {
           "path": "references/patrones.md",
           "mode": "0o644",
-          "sha256": "858f6e306f7183aa33824d162559481517535a453788967ad6698ce3e9e37330"
+          "sha256": "8304a3f454ea0369238ca9da603ea26ff2de9534bcea3e0e4ff62ec58329b133"
         }
       ]
     }
