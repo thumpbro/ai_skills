@@ -105,6 +105,19 @@ class DistributionTests(unittest.TestCase):
                                  self.source, home, home / "manager-state")
         return code, home
 
+    def test_named_sibling_alias_preserves_portable_identity(self):
+        folder = self.source.rename(self.source.parent / "Composición de ejemplo")
+        self.source.symlink_to(folder.name)
+        self.assertEqual(distribution.verify_git(folder, self.git_dir, self.head)["name"], self.name)
+        self.assertEqual(registry.fingerprint(folder, self.name),
+                         distribution.fingerprints(self.source)["claude_sha256"])
+
+    def test_other_sibling_target_does_not_allow_a_mismatched_folder(self):
+        folder = self.source.rename(self.source.parent / "Another name")
+        self.source.symlink_to(self.root)
+        with self.assertRaises(ValueError):
+            distribution.collect(folder)
+
     def test_prepared_packages_preserve_source_and_have_distinct_metadata(self):
         before = {p.relative_to(self.source): p.read_bytes()
                   for p in self.source.rglob("*") if p.is_file()}

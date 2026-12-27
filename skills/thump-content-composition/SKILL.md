@@ -1,17 +1,33 @@
 ---
 name: thump-content-composition
-description: Organiza el contenido de presentaciones, documentos, tableros y pantallas para facilitar la lectura, la comparación y la acción. Úsala al construir una pieza, revisar su composición o aplicar correcciones de texto, jerarquía, agrupación, espaciado, color funcional o componentes. Los criterios funcionan por sí solos y se adaptan a la identidad indicada en cada encargo.
+description: En interfaces, define y aplica antes de implementar un contrato obligatorio de títulos, subtítulos, secciones, agrupación y paddings reutilizables. Al invocarla en una pantalla, corrige su composición, elimina texto redundante y verifica la coherencia entre pantallas. También organiza o revisa presentaciones, documentos, gráficos y tableros.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # /thump-content-composition
 
 Organiza cada pieza para que su destinatario pueda responder una pregunta o completar una tarea. Decide el orden, las relaciones entre elementos y la redacción con ese propósito. Para la apariencia, usa la guía vigente del proyecto o el tema indicado para esa pieza. Si el encargo solo pide estructura, entrega la composición al nivel de detalle solicitado.
 
+## Contrato obligatorio de composición para interfaces
+
+Al invocar `/thump-content-composition` sobre una interfaz existente, **revisa, corrige y verifica** por defecto. Usa la pantalla, componente o flujo indicado o inequívoco en el contexto. Si se pide construir, aplica el mismo contrato desde el primer elemento. Si se pide solo diagnóstico, propuesta o estructura, entrega las brechas y reglas propuestas sin editar archivos. Conserva los modos generales para los demás formatos.
+
+**Antes de implementar cualquier elemento nuevo o modificar uno existente**, incluso un cambio pequeño, consulta `UI_GUIDE.md` o la guía equivalente, los estilos y componentes compartidos y las pantallas de referencia. Identifica las reglas que le corresponden. Si falta la guía, créala. Si está incompleta, define y documenta primero las reglas faltantes en la guía vigente. Establece estos tres aspectos antes de escribir la interfaz.
+
+1. **Jerarquía y texto.** Define la función, nivel semántico, estilo tipográfico y separación de título de pantalla, encabezados de sección y subsección, subtítulos y ayudas. Mantén el mismo nivel y estilo para funciones equivalentes. Conserva un subtítulo solo si añade contexto útil. Elimina repeticiones, explicaciones obvias y los huecos que dejan. Preserva etiquetas accesibles, instrucciones necesarias, restricciones, errores y estados.
+2. **Secciones y grupos.** Delimita cada sección por su propósito y especifica qué contiene y dónde termina. Mantén juntos etiqueta, control, ayuda y error, así como cada acción y su objeto. Separa grupos cuando cambia la subtarea y abre otra sección al cambiar de objetivo. No añadas títulos o tarjetas solo para crear separación.
+3. **Espaciados reutilizables.** Declara por función el padding horizontal y vertical de página y contenedores, el espacio entre título y contenido, la distancia dentro de un grupo, entre grupos y entre secciones. Para cada función registra el token o estilo compartido, su valor o referencia resoluble, dónde se usa y cómo se adapta por tamaño de pantalla. La proximidad debe reflejar la relación entre elementos. Distingue el padding interior del espacio entre hermanos y asigna la separación a un solo responsable para evitar sumas accidentales.
+
+**Condición para implementar.** Vincula cada elemento con su nivel de texto, sección, grupo y reglas de espacio aplicables. Si falta una regla o un valor reutilizable, detén la implementación del elemento. Define primero la regla en la guía y crea el token, estilo o patrón en la fuente compartida del proyecto. Después continúa con el elemento. Reutiliza lo que ya existe y evita valores locales aislados. Una excepción requiere justificar y documentar antes un patrón reutilizable. Si una restricción impide completar la guía o resolver una contradicción, informa qué decisión falta y qué parte queda pendiente.
+
+Por ejemplo, si dos secciones consecutivas necesitan más aire, usa la separación de secciones del contenedor padre. Si no existe, defínela una vez para todas las secciones equivalentes antes de aplicarla. Evita sumar margen en una y padding en la siguiente.
+
+**Comprobación obligatoria.** Contrasta la interfaz renderizada con la guía y con las pantallas equivalentes dentro del alcance. Verifica niveles, textos, límites, agrupación y medidas efectivas en los tamaños admitidos, con un título largo y con y sin contenido opcional. Corrige y vuelve a comprobar las diferencias. Si no puedes ver el resultado, separa lo comprobado en código de lo pendiente de verificación visual. Resume las reglas creadas o reutilizadas, las superficies verificadas y cualquier pendiente.
+
 ## Elegir el modo de trabajo
 
-- **Construir.** Identifica la audiencia, la pregunta o tarea principal y el medio de uso. Compón y entrega la pieza solicitada. Resuelve las decisiones de estructura durante la construcción.
+- **Construir.** Identifica la audiencia, la pregunta o tarea principal y el medio de uso. Compón y entrega la pieza solicitada. En interfaces, completa primero el contrato de composición. En los demás formatos, resuelve la estructura durante la construcción.
 - **Revisar.** Examina la pieza existente en el contexto en que se usa. Prioriza los hallazgos que cambian la interpretación, impiden completar una tarea o dificultan encontrar información. Para cada uno, identifica el elemento, explica qué ocurre al leerlo o usarlo y propone una corrección concreta. Una revisión solicitada como diagnóstico termina con los hallazgos.
 - **Corregir.** Parte de la versión indicada. Distingue lo aprobado, lo que se pidió retirar y lo que debe cambiar. Revisa los elementos equivalentes dentro del alcance. Una corrección al título de una gráfica puede aplicar a sus pares. Cambiar el periodo de esa gráfica requiere conservar los periodos propios de las demás.
 

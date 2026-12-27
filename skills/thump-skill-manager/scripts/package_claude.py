@@ -91,7 +91,9 @@ def collect(source):
         raise ValueError("La fuente debe contener un SKILL.md regular.")
     name = skill_name(main.read_bytes())
     if root.name != name and not re.fullmatch(r"skill-[0-9a-fA-F-]{32,36}", root.name):
-        raise ValueError(f"La carpeta {root.name} no coincide con name: {name}.")
+        alias = root.parent / name
+        if not (name.startswith("thump-") and alias.is_symlink() and alias.resolve() == root):
+            raise ValueError(f"La carpeta {root.name} no coincide con name: {name}.")
     entries = []
 
     def walk_error(error):

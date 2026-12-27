@@ -2,7 +2,7 @@
 name: thump-skill-manager
 description: Mantiene una fuente editable por skill y verifica sus destinos. Aplícala al crear o modificar archivos de cualquier skill thump-* para actualizar también thumpbro/ai_skills y su ficha privada de Claude. Úsala asimismo para instalar, auditar o retirar skills en los agentes de Saúl.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # /thump-skill-manager
@@ -19,7 +19,7 @@ El cierre lo ejecuta el agente dentro del encargo. No se instala un observador p
 
 ## Identificar el alcance
 
-1. Identifica el equipo, el proyecto si corresponde, el nombre del frontmatter, la fuente canónica y la intención (alta, actualización, baja o auditoría). Resuelve los enlaces existentes antes de elegir la fuente. En la Mac de Saúl, los Thump anteriores viven en `~/.codex/skills`; los más recientes están en `/Volumes/SD_1/MCBrokers/Skills`. Usa las rutas verificadas en el registro. Un alias de Finder del Desktop no es un directorio que Python o los agentes puedan recorrer. Si SD_1 falta, conserva lo preparado y registra el bloqueo.
+1. Identifica el equipo, el proyecto si corresponde, el nombre del frontmatter, la fuente canónica y la intención (alta, actualización, baja o auditoría). Resuelve los enlaces existentes antes de elegir la fuente. Comprueba el registro y las rutas físicas. Si una ubicación antigua ya no existe, revisa la carpeta vigente de herramientas de IA y sus enlaces antes de asumir que falta la fuente. Una carpeta con nombre descriptivo es válida cuando el enlace hermano con el nombre exacto del frontmatter resuelve a ella. Contrasta la ubicación con el historial y las huellas previas antes de reparar enlaces o actualizar el registro. Si la fuente no se puede identificar, conserva lo preparado y registra el bloqueo.
 2. Trata ChatGPT para Mac (selector **Local file**) y Codex como consumidores del catálogo local. Comprueba Claude Code también desde fuera del proyecto. Revisa los perfiles actual y anterior de Antigravity y el perfil de Cursor si existe. Cuando se conozcan enlaces exclusivos de un proyecto, pasa su raíz con `--project`. Registra aparte la cuenta de Claude abierta en la app, que también utiliza Cowork.
 3. Usa los scripts distribuidos junto a este archivo con Python 3.9 o posterior. Ejecuta las operaciones locales en la Mac que aloja las fuentes. Si la sesión está en una máquina remota o la carpeta de destino está protegida, conserva el trabajo verificable, entrega la instrucción exacta para esa Mac y vuelve a comprobar el resultado tras su ejecución.
 
