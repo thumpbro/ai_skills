@@ -27,14 +27,14 @@
     },
     {
       "name": "thump-content-composition",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "path": "skills/thump-content-composition",
       "description": "Crea, corrige y audita interfaces y su sistema visual. Exige el contrato de composición antes de implementar títulos, subtítulos, secciones, grupos y paddings reutilizables. Mantiene UI_GUIDE.md, tokens, componentes, estados, accesibilidad y adaptación con apoyo de Impeccable. También organiza textos, gráficos, tableros, presentaciones y documentos.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "5d00bead1553544cd1c8ce5980e124180200c8ee33d324bbed23d1546125a8d0"
+          "sha256": "d89a3a30f63d3ad3c9e91054cf955c4da1f5a2f29d4b1f96a45469926b0ac24b"
         },
         {
           "path": "agents/openai.yaml",
@@ -83,14 +83,14 @@
     },
     {
       "name": "thump-project-context",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "path": "skills/thump-project-context",
       "description": "Inicializa, retoma, mantiene o audita el contexto del proyecto en cinco documentos de contexto y las bases ARCHITECTURE.md y UI_GUIDE.md. Úsalo al iniciar o continuar trabajo y cerrar tareas con evidencia; al retomar contrasta handoff, Changelog y notas de la entrega con el estado actual para separar lo hecho, comprobado y pendiente. Conecta las fuentes sin duplicarlas ni autorizar trabajo pendiente.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "418bbec6c619691f265db236eacaa449873556ba9a87da76ef42aad1704d6f10"
+          "sha256": "46b3c49bd0825141f460b574b04dfb591f767db6a00d6221516ad683dec6bc70"
         },
         {
           "path": "agents/openai.yaml",
@@ -135,7 +135,7 @@
         {
           "path": "references/flujo-practico.md",
           "mode": "0o644",
-          "sha256": "a37a01bd5ef71cd115f07bd8e61724b6ef33b9f611097c429efad67837616eb0"
+          "sha256": "839b23fda866d90926a2444679a1dbc817401dadc60f4b1e034d536f1eb2a61e"
         },
         {
           "path": "scripts/init_context.py",
@@ -151,14 +151,14 @@
     },
     {
       "name": "thump-release-notes",
-      "version": "1.3.2",
+      "version": "1.4.0",
       "path": "skills/thump-release-notes",
       "description": "Mantiene CHANGELOG.md acumulativo para control interno y redacta Release Notes por versión o fecha listas para una página de actualizaciones, con fechas, novedades, mejoras y corrección de errores. Úsalo al registrar cambios, preparar una versión o auditar el historial. Al finalizar las notas de una entrega coordina su handoff. Separa implementación, disponibilidad y publicación; no publica ni despliega por sí solo.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "cf2c9a1e45a28e86e74cc8e8fd05efe6c990c6ae217655fd94b6b61fe930cb8f"
+          "sha256": "b8926fc8c7cba2f40b2aca5ab364cfa021fa398e274f690bd2ec57f064d2922c"
         },
         {
           "path": "agents/openai.yaml",
@@ -225,6 +225,29 @@
           "path": "agents/openai.yaml",
           "mode": "0o644",
           "sha256": "0262367be3e5de810d9bdba27128a9eea79d4056fea6a3a3bd9df54e18d64406"
+        }
+      ]
+    },
+    {
+      "name": "thump-writing",
+      "version": "1.0.0",
+      "path": "skills/thump-writing",
+      "description": "Redacta, edita o audita textos en la voz del autor. Úsala para quitar tono de IA, disclaimers de corte, periodos y alcance, relleno y repeticiones en informes, correos, presentaciones, pantallas y notas de versión. Conserva los hechos y las condiciones que afectan al lector. También permite registrar nuevas preferencias de redacción.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0o644",
+          "sha256": "8f48cc3c1477eabc68b3ef953f4d46a555d5b9e0fba11c87dda7459f218742b5"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0o644",
+          "sha256": "890c81767aa2f97509674719f557c6930ebd85bac9e6e910e313de83be624961"
+        },
+        {
+          "path": "references/patrones.md",
+          "mode": "0o644",
+          "sha256": "858f6e306f7183aa33824d162559481517535a453788967ad6698ce3e9e37330"
         }
       ]
     }

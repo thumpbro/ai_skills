@@ -2,7 +2,7 @@
 name: thump-release-notes
 description: Mantiene CHANGELOG.md acumulativo para control interno y redacta Release Notes por versión o fecha listas para una página de actualizaciones, con fechas, novedades, mejoras y corrección de errores. Úsalo al registrar cambios, preparar una versión o auditar el historial. Al finalizar las notas de una entrega coordina su handoff. Separa implementación, disponibilidad y publicación; no publica ni despliega por sí solo.
 metadata:
-  version: "1.3.2"
+  version: "1.4.0"
 ---
 
 # /thump-release-notes
@@ -67,7 +67,7 @@ En las Release Notes incluye la fecha por versión o actualización: usa la de d
 
 ## Apoyo de escritura
 
-Para las Release Notes, lee y aplica `humanizer:humanizer` en modo integrado antes de entregar el texto. Devuelve únicamente su redacción final en el cuerpo publicable, sin análisis de estilo, borradores intermedios o comentarios del agente. Conserva fechas, alcance, restricciones y pasos de uso. Simplificar el lenguaje no permite inventar beneficios ni eliminar una condición necesaria.
+Para las Release Notes, lee y aplica `thump-writing` en modo integrado antes de entregar el texto. Si falta, aplica `humanizer:humanizer` cuando esté disponible. Haz una sola revisión. Omite descargos genéricos de fecha, periodo o alcance y conserva la fecha de la entrega una vez en el encabezado. Integra una restricción que cambie el uso junto a la función afectada. Conserva en el Changelog fechas y límites de la evidencia. Devuelve únicamente su redacción final en el cuerpo publicable, sin análisis de estilo, borradores intermedios o comentarios del agente. Conserva fechas, alcance, restricciones y pasos de uso. Simplificar el lenguaje no permite inventar beneficios ni eliminar una condición necesaria.
 
 Para el Changelog, lee y utiliza `han-documentation:project-documentation` como apoyo para inspeccionar y describir comportamiento, modificaciones del código y evidencia. El destino sigue siendo el registro cronológico autorizado: conserva la estructura por versión, categorías y entradas, sin convertir cada cambio en un manual de la función. Aprovecha su claridad técnica, referencias concretas y conservación del contenido. No crees otro documento en `docs/`, modifiques AGENTS o CLAUDE.md, ni despliegues una exploración amplia de agentes por rutina. Esas acciones requieren que aporten al alcance autorizado. Usa la configuración y las referencias de Han realmente disponibles en el cliente; no des por ejecutados sus comandos de contexto al leer la skill como archivo.
 

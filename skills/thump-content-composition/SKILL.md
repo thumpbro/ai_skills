@@ -2,12 +2,16 @@
 name: thump-content-composition
 description: Crea, corrige y audita interfaces y su sistema visual. Exige el contrato de composición antes de implementar títulos, subtítulos, secciones, grupos y paddings reutilizables. Mantiene UI_GUIDE.md, tokens, componentes, estados, accesibilidad y adaptación con apoyo de Impeccable. También organiza textos, gráficos, tableros, presentaciones y documentos.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # /thump-content-composition
 
 Organiza cada pieza para que su destinatario pueda responder una pregunta o completar una tarea. Decide el orden, las relaciones entre elementos y la redacción con ese propósito. Para la apariencia, usa la guía vigente del proyecto o el tema indicado para esa pieza. Si el encargo solo pide estructura, entrega la composición al nivel de detalle solicitado.
+
+## Texto visible
+
+Al crear o editar texto de cualquier formato, lee y aplica `thump-writing` en modo integrado dentro de la misma revisión. En una auditoría limita el resultado a hallazgos. Respeta el alcance si se pidió solo estructura o se entregó texto cerrado. Si la skill no está disponible, elimina preámbulos y descargos genéricos sobre cortes, periodos o alcance. Conserva cada dato necesario una vez junto al título, filtro, cifra o acción, incluso en una exportación independiente. Mantén condiciones operativas, avisos obligatorios y ayudas accesibles. Comprueba el espacio y la lectura después de quitar texto.
 
 ## Elegir el alcance
 

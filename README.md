@@ -7,12 +7,13 @@ Colección personal de skills Thump para organizar proyectos, decisiones de arqu
 | Skill | Versión | Uso |
 |---|---|---|
 | [thump-architecture](skills/thump-architecture/SKILL.md) | 1.1.2 | Definir y mantener las decisiones de arquitectura. |
-| [thump-content-composition](skills/thump-content-composition/SKILL.md) | 2.0.0 | Componer contenido y construir, documentar y verificar interfaces. |
+| [thump-content-composition](skills/thump-content-composition/SKILL.md) | 2.1.0 | Componer contenido y construir, documentar y verificar interfaces. |
 | [thump-handoff](skills/thump-handoff/SKILL.md) | 1.1.1 | Preparar la continuidad del trabajo para otra sesión. |
-| [thump-project-context](skills/thump-project-context/SKILL.md) | 2.3.1 | Iniciar o retomar un proyecto y registrar su estado. |
-| [thump-release-notes](skills/thump-release-notes/SKILL.md) | 1.3.2 | Registrar cambios internos y preparar notas para usuarios. |
+| [thump-project-context](skills/thump-project-context/SKILL.md) | 2.4.0 | Iniciar o retomar un proyecto y registrar su estado. |
+| [thump-release-notes](skills/thump-release-notes/SKILL.md) | 1.4.0 | Registrar cambios internos y preparar notas para usuarios. |
 | [thump-skill-manager](skills/thump-skill-manager/SKILL.md) | 1.1.1 | Distribuir y verificar las skills entre clientes. |
 | [thump-ui-homologation](skills/thump-ui-homologation/SKILL.md) | 1.0.2 | Consolidar interfaces de proyectos existentes. |
+| [thump-writing](skills/thump-writing/SKILL.md) | 1.0.0 | Redactar y revisar textos con la voz del autor y mantener sus preferencias. |
 
 ## Contenido
 
@@ -24,6 +25,8 @@ Cada carpeta en `skills/` incluye `SKILL.md` y sus recursos: plantillas, referen
 2. Aplica `thump-architecture` para las decisiones técnicas. Usa `thump-content-composition` para componer piezas y para crear o modificar interfaces desde la definición de reglas hasta la verificación visual.
 3. Usa `thump-ui-homologation` cuando se solicite consolidar un proyecto existente.
 4. Prepara las notas de cada entrega con `thump-release-notes` y conserva el contexto de continuidad con `thump-handoff`.
+
+Para editar un correo o un informe, usa `thump-writing`. Composición y notas de versión integran esa revisión en el texto destinado al lector. Para guardar un patrón nuevo en la colección, usa `thump-skill-manager`.
 
 El flujo detallado está en [la guía práctica](skills/thump-project-context/references/flujo-practico.md). La instalación y distribución se documentan en [thump-skill-manager](skills/thump-skill-manager/SKILL.md).
 

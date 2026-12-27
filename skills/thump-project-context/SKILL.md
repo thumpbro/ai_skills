@@ -2,7 +2,7 @@
 name: thump-project-context
 description: Inicializa, retoma, mantiene o audita el contexto del proyecto en cinco documentos de contexto y las bases ARCHITECTURE.md y UI_GUIDE.md. Úsalo al iniciar o continuar trabajo y cerrar tareas con evidencia; al retomar contrasta handoff, Changelog y notas de la entrega con el estado actual para separar lo hecho, comprobado y pendiente. Conecta las fuentes sin duplicarlas ni autorizar trabajo pendiente.
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
 ---
 
 # /thump-project-context
@@ -89,6 +89,8 @@ No hay una cadena obligatoria de invocaciones. Descubre y lee la skill aplicable
 | Iniciar o retomar contexto, seguir y cerrar actividad | thump-project-context; cinco documentos de contexto y dos bases especializadas |
 | Construir o cambiar estructura, datos y contratos, incluida organización técnica de UI | thump-architecture; ARCHITECTURE.md y contratos existentes |
 | Crear o modificar cualquier pantalla o componente desde la primera superficie | thump-content-composition; UI_GUIDE.md y tokens/componentes efectivos |
+| Redactar o editar una pieza independiente | thump-writing. Composición y notas públicas la aplican dentro de su propio flujo |
+| Crear o modificar una skill de la familia | thump-skill-manager para mantener una fuente editable y verificar los destinos autorizados |
 | Ordenar transversalmente una UI existente con patrones dispersos | thump-ui-homologation, sólo dentro de una intervención autorizada; misma UI_GUIDE.md |
 | Registrar evolución y preparar comunicación de una entrega | thump-release-notes; Changelog interno y Release Notes públicas |
 | Transferir trabajo a otra sesión o agente | thump-handoff conserva el traspaso con enlaces, apoyado en handoff-doc; la siguiente sesión usa directamente thump-project-context en modo Retomar |

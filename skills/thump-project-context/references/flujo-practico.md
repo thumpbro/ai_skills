@@ -1,7 +1,26 @@
 # Flujo práctico del ecosistema Thump
 
-Fecha de la guía: 15 de noviembre de 2026.
-Alcance: referencia personal compartida para iniciar, mantener, entregar y retomar proyectos. Los ejemplos describen un sistema ficticio de reservas de salas; no son actividades aprobadas para ningún proyecto real.
+## Caso práctico · conciliación de pagos
+
+Supón que vas a crear un módulo para importar dos archivos, comparar pagos y revisar diferencias. Estos mensajes se pueden usar por separado según la etapa. Para un proyecto que ya existe empieza por Retomar. En uno nuevo usa Inicializar una vez.
+
+| Cuándo | Petición |
+| --- | --- |
+| Inicio | `/thump-project-context Inicializa el módulo de conciliación. Registra que debe importar dos archivos y permitir revisar diferencias. Separa las reglas confirmadas de las dudas sobre pagos duplicados.` |
+| Reglas y código | `/thump-architecture Define el contrato de importación y las reglas de coincidencia acordadas. Implementa y prueba los casos de pago duplicado, importe diferente y registro sin pareja. Documenta las decisiones.` |
+| Pantalla | `/thump-content-composition Construye la vista de diferencias con filtros por periodo y estado. Permite abrir un pago y volver sin perder los filtros. Verifica el flujo en escritorio y móvil.` |
+| Texto independiente | `/thump-writing Edita el correo de resultados para Operaciones. Conserva las cifras y el pendiente de cada responsable.` |
+| Cierre de tarea | `/thump-project-context Actualiza el seguimiento con las pruebas realizadas. Deja por validar la aceptación de Operaciones si sigue pendiente.` |
+| Pausa sin entrega | `/thump-handoff Prepara el traspaso de la conciliación con los casos que fallan y el siguiente paso para reproducirlos.` |
+| Siguiente sesión | `/thump-project-context Retoma la conciliación. Contrasta el traspaso con el código, las pruebas y la última entrega. Dime qué falta sin modificar archivos.` |
+| Cierre de versión | `/thump-release-notes Cierra la versión 1.0.0 con los cambios verificados. Actualiza el historial interno y deja las notas listas para usuarios, sin publicar.` |
+
+Content Composition cubre jerarquías, secciones, espaciado y controles compartidos. Aplica thump-writing al texto visible y Release Notes la aplica al texto público. Para el correo basta con thump-writing. Si ya existe un título «Pagos del 1 al 18 de mayo», omite el pie que vuelve a explicar ese periodo. Si se descarga un archivo independiente, conserva el intervalo una vez en el archivo.
+
+El cierre de versión incluye el traspaso salvo que se excluya. Usa thump-handoff por separado si pausas antes de la entrega. Hay dos tareas fuera de la secuencia habitual.
+
+- `/thump-ui-homologation Unifica las tablas y filtros de las pantallas existentes de conciliación y cobranza. Conserva sus funciones y verifica ambos recorridos.` Úsala si se acordó ordenar varias pantallas existentes.
+- `/thump-skill-manager Agrega a thump-writing el patrón “Cabe señalar que…” cuando solo retrase el dato. Verifica que no duplique una regla y sincroniza la colección afectada.` Úsala para mantener las skills. Una corrección de un correo no modifica por sí sola las reglas globales.
 
 ## Iniciar un proyecto
 
