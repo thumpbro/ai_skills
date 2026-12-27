@@ -1,4 +1,7 @@
 interface:
   display_name: "/thump-writing"
   short_description: "Redacción natural y directa, sin aclaraciones de relleno"
-  default_prompt: "Usa $thump-writing para editar este texto con mi voz. Quita las aclaraciones redundantes y conserva los datos que cambian la lectura."
+  default_prompt: "Usa $thump-writing para redactar o editar este texto con mi voz. Quita las aclaraciones redundantes y conserva los datos que cambian la lectura."
+
+policy:
+  allow_implicit_invocation: true

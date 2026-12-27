@@ -230,19 +230,19 @@
     },
     {
       "name": "thump-writing",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "skills/thump-writing",
-      "description": "Redacta, edita o audita textos en la voz del autor. Úsala para quitar tono de IA, disclaimers de corte, periodos y alcance, relleno y repeticiones en informes, correos, presentaciones, pantallas y notas de versión. Conserva los hechos y las condiciones que afectan al lector. También permite registrar nuevas preferencias de redacción.",
+      "description": "Aplica por defecto al redactar, editar, resumir o mejorar cualquier texto para un lector, incluso sin invocación expresa. Incluye documentos, correos, informes, presentaciones, mensajes, interfaces y notas de versión. Conserva la voz y los hechos. Omite aclaraciones redundantes y patrones de IA. Audita sin editar cuando se pida y respeta textos literales.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "8f48cc3c1477eabc68b3ef953f4d46a555d5b9e0fba11c87dda7459f218742b5"
+          "sha256": "510daf2cd3cacd61502e34f1a47fba86a8cf0f3dbeafbb04b4880156ad3eb5b6"
         },
         {
           "path": "agents/openai.yaml",
           "mode": "0o644",
-          "sha256": "890c81767aa2f97509674719f557c6930ebd85bac9e6e910e313de83be624961"
+          "sha256": "05dc40c54eea8fd7f4a4f0f6fe9fddf41c887c789fcacab81a69a4bf9ab531b3"
         },
         {
           "path": "references/patrones.md",

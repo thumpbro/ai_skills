@@ -1,13 +1,22 @@
 ---
 name: thump-writing
-description: Redacta, edita o audita textos en la voz del autor. Úsala para quitar tono de IA, disclaimers de corte, periodos y alcance, relleno y repeticiones en informes, correos, presentaciones, pantallas y notas de versión. Conserva los hechos y las condiciones que afectan al lector. También permite registrar nuevas preferencias de redacción.
+description: Aplica por defecto al redactar, editar, resumir o mejorar cualquier texto para un lector, incluso sin invocación expresa. Incluye documentos, correos, informes, presentaciones, mensajes, interfaces y notas de versión. Conserva la voz y los hechos. Omite aclaraciones redundantes y patrones de IA. Audita sin editar cuando se pida y respeta textos literales.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # /thump-writing
 
 Lee el [registro de patrones](references/patrones.md) en cada uso. Aplica estos criterios al crear texto y al revisarlo. Integra la edición mínima de No AI Slop y la revisión de voz y fidelidad de Humanizer. Funciona por sí sola en cada agente. Si el usuario pide además esas herramientas y están disponibles, consulta sus instrucciones en la misma revisión. No hace falta encadenar tres reescrituras.
+
+## Aplicación predeterminada
+
+Usa esta skill desde el primer borrador cuando el encargo sea producir o modificar un texto, incluso si forma parte de otra tarea. Incluye asuntos y cuerpos de correo, mensajes breves, informes, resúmenes, diapositivas, guiones, documentación, traspasos y textos visibles de una interfaz. Aplica las reglas a cada parte dirigida a un lector. Adapta la extensión y el tono al destinatario y al canal. No esperes una petición de «humanizar» el texto.
+
+- Si el encargo ya pasó por esta revisión, continúa con la composición o el formato de destino. Evita una segunda reescritura y no invoques de vuelta a la skill que te llamó.
+- En resúmenes, conserva los datos que condicionan la decisión y el grado de certeza. En diapositivas y asuntos, elimina las repeticiones entre título y cuerpo. En correos, conserva el saludo y la despedida naturales del autor cuando correspondan.
+- Respeta las instrucciones específicas de estilo y alcance. Si se pide omitir esta revisión, transcribir literalmente, mantener un texto aprobado o cambiar solo el formato, conserva el texto. Distingue una petición de redacción de un cálculo, una consulta técnica o una tarea de código sin prosa.
+- Entrega el contenido final sin comentarios sobre la revisión, salvo petición de auditoría o explicación. Redactar un mensaje no autoriza enviarlo.
 
 ## Elegir la tarea
 
