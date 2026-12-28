@@ -2,7 +2,7 @@
 name: thump-release-notes
 description: Mantiene CHANGELOG.md acumulativo para control interno y redacta Release Notes por versión o fecha listas para una página de actualizaciones, con fechas, novedades, mejoras y corrección de errores. Úsalo al registrar cambios, preparar una versión o auditar el historial. Al finalizar las notas de una entrega coordina su handoff. Separa implementación, disponibilidad y publicación; no publica ni despliega por sí solo.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # /thump-release-notes
@@ -69,9 +69,16 @@ En las Release Notes incluye la fecha por versión o actualización: usa la de d
 
 Para las Release Notes, lee y aplica `thump-writing` en modo integrado antes de entregar el texto. Si falta, aplica `humanizer:humanizer` cuando esté disponible. Haz una sola revisión. Omite descargos genéricos de fecha, periodo o alcance y conserva la fecha de la entrega una vez en el encabezado. Integra una restricción que cambie el uso junto a la función afectada. Conserva en el Changelog fechas y límites de la evidencia. Devuelve únicamente su redacción final en el cuerpo publicable, sin análisis de estilo, borradores intermedios o comentarios del agente. Conserva fechas, alcance, restricciones y pasos de uso. Simplificar el lenguaje no permite inventar beneficios ni eliminar una condición necesaria.
 
-Para el Changelog, lee y utiliza `han-documentation:project-documentation` como apoyo para inspeccionar y describir comportamiento, modificaciones del código y evidencia. El destino sigue siendo el registro cronológico autorizado: conserva la estructura por versión, categorías y entradas, sin convertir cada cambio en un manual de la función. Aprovecha su claridad técnica, referencias concretas y conservación del contenido. No crees otro documento en `docs/`, modifiques AGENTS o CLAUDE.md, ni despliegues una exploración amplia de agentes por rutina. Esas acciones requieren que aporten al alcance autorizado. Usa la configuración y las referencias de Han realmente disponibles en el cliente; no des por ejecutados sus comandos de contexto al leer la skill como archivo.
+Si falta una herramienta de redacción, aplica los criterios de esta guía y señala la limitación fuera de la nota pública. No atribuyas revisiones a herramientas que no utilizaste.
 
-Si una skill de apoyo no está disponible, indica esa limitación fuera de las Release Notes y aplica los criterios presentes aquí sin atribuirle una revisión que no realizó. Ninguna de estas dependencias autoriza publicar o ampliar el trabajo.
+## Verificar los cambios del Changelog
+
+Realiza esta revisión directamente con las fuentes del proyecto. No requiere otra skill ni un conector específico. En modo Auditar, usa los mismos pasos sin editar el historial.
+
+1. **Compara el antes y el después.** Revisa el diff del alcance acordado y las partes pertinentes de los archivos afectados. Distingue los cambios locales de los incluidos en la versión. Si no hay Git, compara las versiones disponibles o usa la evidencia entregada. Cuando falte la base, describe sólo lo observable e identifica qué falta para comprobar el cambio.
+2. **Sigue el comportamiento.** Identifica la acción que inicia el flujo, los requisitos o permisos, la regla que cambió y el resultado. Revisa las funciones, consumidores, datos, configuración y casos límite que puedan alterar ese resultado. Para una corrección, identifica cuándo se producía el error y qué lo evita ahora. Si sólo cambió la documentación o la configuración, registra el cambio real.
+3. **Vincula cada afirmación con su evidencia.** Cita la ruta y la función, sección o regla pertinente. Enlaza el diff, commit o prueba si existe. Distingue lo observado en el código de lo comprobado al ejecutarlo. Para cada validación registra el caso, el resultado, el entorno y la fecha conocidos. Si las fuentes se contradicen, conserva la discrepancia y el paso pendiente para resolverla. Exige evidencia propia para afirmar disponibilidad o publicación.
+4. **Integra los hallazgos en la entrada correspondiente.** Conserva su ID, las fechas, el contexto previo y las ediciones manuales. Comprueba que otra persona pueda reconstruir qué cambió y cómo se verificó. Evita copiar el código o generar un manual paralelo. Limita la revisión al alcance autorizado, sin crear otros documentos ni modificar las instrucciones del proyecto por rutina.
 
 ## Relación con las otras guías
 
@@ -230,7 +237,7 @@ Una instrucción aprobada de AGENTS puede pedir revisar el historial al cerrar c
 - Verifica que el Changelog sea el registro acumulativo principal y que cada nota se identifique por release o fecha, sin duplicados vigentes ni renombrados ajenos al alcance. Comprueba sufijos de borrador y enlaces internos cuando correspondan.
 - Verifica alcance, fechas rotuladas, categorías, disponibilidad, redacción y correspondencia entre registro y nota. Comprueba las referencias existentes en el Changelog. Señala fuentes inaccesibles y recorridos no comprobados fuera del texto público.
 - Comprueba que las Release Notes sean contenido para usuarios listo para una página de actualizaciones, sin tecnicismos internos, referencias de trabajo ni comentarios editoriales. Confirma la revisión con Humanizer o declara la falta de esa dependencia fuera del documento público.
-- Comprueba que el Changelog indique fechas y modificaciones concretas del código, con apoyo de Han Documentation o su limitación declarada. Conserva la distinción entre resultado esperado, comprobado y disponible.
+- Comprueba que cada entrada del Changelog indique la fecha de registro, la modificación concreta y su evidencia o el dato pendiente. Distingue el resultado esperado, el comprobado y el disponible para los usuarios.
 - Comprueba conservación de IDs, antecedentes, reversiones y ediciones ajenas. Una repetición sin hechos nuevos debe dejar los documentos iguales.
 - Auditar sólo reporta. Registrar o preparar sólo modifica los destinos documentales autorizados. No cambies otros documentos por rutina.
 - Para una entrega documental, revisa contenido, enlaces y diff; para HTML, revisa también su lectura y presentación. No ejecutes builds o pruebas de producto sin una razón pertinente.

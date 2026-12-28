@@ -151,14 +151,14 @@
     },
     {
       "name": "thump-release-notes",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "path": "skills/thump-release-notes",
       "description": "Mantiene CHANGELOG.md acumulativo para control interno y redacta Release Notes por versión o fecha listas para una página de actualizaciones, con fechas, novedades, mejoras y corrección de errores. Úsalo al registrar cambios, preparar una versión o auditar el historial. Al finalizar las notas de una entrega coordina su handoff. Separa implementación, disponibilidad y publicación; no publica ni despliega por sí solo.",
       "files": [
         {
           "path": "SKILL.md",
           "mode": "0o644",
-          "sha256": "b8926fc8c7cba2f40b2aca5ab364cfa021fa398e274f690bd2ec57f064d2922c"
+          "sha256": "bd48b601cf433f81609de2d44ae2240f5e315cc064ce11a151951aeff67ea08c"
         },
         {
           "path": "agents/openai.yaml",
